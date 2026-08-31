@@ -8,11 +8,15 @@ using MonoGame.Extended.Screens;
 using MonoGame.Extended.ViewportAdapters;
 
 namespace MyMonoGameGame
-{
+{ 
+    // стартовое меню
     class StartMenu : GameScreen
     {
+        //отрисовка
         SpriteBatch _spriteBatch;
+        // камера
         OrthographicCamera _camera;
+        // виртуальный экран
         ScalingViewportAdapter _adapter;
         Sprite logo;
         Sprite play;
@@ -25,11 +29,13 @@ namespace MyMonoGameGame
         }
         public override void LoadContent()
         { 
+        
             _spriteBatch = new SpriteBatch(GraphicsDevice);
+        //погрудаем кнопки
             base.LoadContent();
-            logo = new Sprite(Content.Load<Texture2D>("logo"), new Rectangle(290,100, 200, 50));
-             play = new Sprite(Content.Load<Texture2D>("play"), new Rectangle(335, 200, 100, 50));
-              exit = new Sprite(Content.Load<Texture2D>("exit"), new Rectangle(335, 300, 100, 50));
+            logo = new Sprite(Content.Load<Texture2D>("logo"), new RectangleF(290,100, 200, 50));
+             play = new Sprite(Content.Load<Texture2D>("play"), new RectangleF(335, 200, 100, 50));
+              exit = new Sprite(Content.Load<Texture2D>("exit"), new RectangleF(335, 300, 100, 50));
     
         }
         public override void Draw(GameTime gameTime)
@@ -38,9 +44,10 @@ namespace MyMonoGameGame
 
         _spriteBatch.Begin(transformMatrix: _adapter.GetScaleMatrix(), samplerState: SamplerState.PointClamp);
     
-          _spriteBatch.Draw(logo.texture, logo.pos, Color.White);
-           _spriteBatch.Draw(play.texture, play.pos, Color.White);
-            _spriteBatch.Draw(exit.texture, exit.pos, Color.White);
+    //рисуем кнопки
+          _spriteBatch.Draw(logo.texture, new Vector2(logo.pos.X, logo.pos.Y), Color.White);
+           _spriteBatch.Draw(play.texture, new Vector2(play.pos.X, play.pos.Y), Color.White);
+            _spriteBatch.Draw(exit.texture, new Vector2(exit.pos.X, exit.pos.Y), Color.White);
 
         _spriteBatch.End();
 
@@ -48,16 +55,18 @@ namespace MyMonoGameGame
         }
         public override void Update(GameTime gameTime)
         {
+
+            //переводим координаты мыши с виртуального экрана на нормальный
             if(Mouse.GetState().LeftButton == ButtonState.Pressed) {
                 Point point = new Point(Mouse.GetState().X, Mouse.GetState().Y);
                 Point posi = _adapter.PointToScreen(point);
 
-          
-                if(exit.pos.Intersects((new Rectangle(posi.X, posi.Y ,10,10))))
+             //проверяем нажимает ли мышь на кнопку
+                if(exit.pos.Intersects((new RectangleF(posi.X, posi.Y ,10,10))))
                 Game.Exit();
             
             
-                if(play.pos.Intersects((new Rectangle(posi.X, posi.Y ,10,10))))
+                if(play.pos.Intersects((new RectangleF(posi.X, posi.Y ,10,10))))
                 ScreenManager.ShowScreen(new Scene(Game, _camera));
             }
         }

@@ -7,8 +7,10 @@ using MonoGame.Extended.Screens;
 
 namespace MyMonoGameGame
 {
+    // основная сцена игры
     public class Scene : GameScreen
     {
+        // сюда спрайты
         Player grisha1;
         Player grisha2;
         Player player;
@@ -21,16 +23,18 @@ namespace MyMonoGameGame
         }
         public override void LoadContent()
         { 
+            // подсасывание контента
             _spriteBatch = new SpriteBatch(GraphicsDevice);
-            player = new Player(Content.Load<Texture2D>("warrior"), new Rectangle(0,0,100,100));
-              grisha1 = new Player(Content.Load<Texture2D>("box"), new Rectangle(100,100,100,100));
-                grisha2 = new Player(Content.Load<Texture2D>("box"), new Rectangle(-100,-100,100,100));
+            player = new Player(Content.Load<Texture2D>("warrior"), new RectangleF(0,0,100,100));
+              grisha1 = new Player(Content.Load<Texture2D>("box"), new RectangleF(100,100,100,100));
+                grisha2 = new Player(Content.Load<Texture2D>("box"), new RectangleF(-100,-100,100,100));
             base.LoadContent();
         }
         public override void Update(GameTime gameTime)
         {
+            // движение, концентрация камеры на игроке, выход в меню
            player.Move();
-           _camera.LookAt(player.pos.Location.ToVector2());
+           _camera.LookAt(new Vector2(player.pos.X, player.pos.Y));
            if(Keyboard.GetState().IsKeyDown(Keys.RightShift))
                 ScreenManager.CloseScreen();
             
@@ -40,10 +44,10 @@ namespace MyMonoGameGame
         {
             GraphicsDevice.Clear(Color.CornflowerBlue);
             _spriteBatch.Begin(transformMatrix: _camera.GetViewMatrix());
-            
-            _spriteBatch.Draw(player.texture, player.pos, Color.White);
-            _spriteBatch.Draw(grisha1.texture, grisha1.pos, Color.White);
-            _spriteBatch.Draw(grisha2.texture, grisha2.pos, Color.White);
+            //  отрисовка
+            _spriteBatch.Draw(player.texture, new Vector2(player.pos.X, player.pos.Y), null, Color.White, 0F, Vector2.Zero, new Vector2(0.15f, 0.15f), SpriteEffects.None, 0F);
+            _spriteBatch.Draw(grisha1.texture, (Rectangle)grisha1.pos, Color.White);
+            _spriteBatch.Draw(grisha2.texture, (Rectangle)grisha2.pos, Color.White);
             
             _spriteBatch.End();
         }

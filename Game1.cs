@@ -43,6 +43,7 @@ public class Game1 : Game
 
     protected override void Initialize()
     {
+        // высвечиваем меню
         base.Initialize();
         _screenManager.ShowScreen(new StartMenu(this, _camera, _viewPortadapter));
     }
