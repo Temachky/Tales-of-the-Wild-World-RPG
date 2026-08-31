@@ -1,0 +1,5 @@
+Source File,Dest File,Processor Type,Content Type,Source File Size,Dest File Size,Build Seconds
+"C:/Users/Acer/Desktop/Gamemon/MyMonoGameGame/Content/../../../../Downloads/fonemenu.jpg","C:/Users/Acer/Desktop/Gamemon/MyMonoGameGame/Content/bin/DesktopGL/fonemenu.xnb","TextureProcessor","Texture2DContent",50447,1600085,0,6406031
+"C:/Users/Acer/Desktop/Gamemon/MyMonoGameGame/Content/exit.png","C:/Users/Acer/Desktop/Gamemon/MyMonoGameGame/Content/bin/DesktopGL/exit.xnb","TextureProcessor","Texture2DContent",1539,20085,0,0351856
+"C:/Users/Acer/Desktop/Gamemon/MyMonoGameGame/Content/logo.png","C:/Users/Acer/Desktop/Gamemon/MyMonoGameGame/Content/bin/DesktopGL/logo.xnb","TextureProcessor","Texture2DContent",4662,40085,0,0156065
+"C:/Users/Acer/Desktop/Gamemon/MyMonoGameGame/Content/play.png","C:/Users/Acer/Desktop/Gamemon/MyMonoGameGame/Content/bin/DesktopGL/play.xnb","TextureProcessor","Texture2DContent",1627,20085,0,0222801
