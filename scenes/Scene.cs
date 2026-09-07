@@ -4,6 +4,7 @@ using Microsoft.Xna.Framework.Input;
 using MonoGame.Extended;
 using MonoGame.Extended.Graphics;
 using MonoGame.Extended.Screens;
+using MonoGame.Extended.Serialization.Json;
 
 namespace MyMonoGameGame
 {
@@ -16,6 +17,7 @@ namespace MyMonoGameGame
         Player player;
         SpriteBatch _spriteBatch;
         OrthographicCamera _camera;
+        SpriteSheet _spriteSheet;
         
         public Scene(Game game, OrthographicCamera _camera) : base(game)
         {
@@ -23,6 +25,7 @@ namespace MyMonoGameGame
         }
         public override void LoadContent()
         { 
+             
             // подсасывание контента
             _spriteBatch = new SpriteBatch(GraphicsDevice);
             player = new Player(Content.Load<Texture2D>("warrior"), new RectangleF(0,0,100,100));

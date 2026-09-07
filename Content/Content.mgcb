@@ -10,7 +10,7 @@
 
 #-------------------------------- References --------------------------------#
 
-/reference:‪C:\Users\Acer\.nuget\packages\monogame.extended.content.pipeline\6.1.1\lib\net8.0\MonoGame.Extended.Content.Pipeline.dll
+/reference:..\pipeline-references\MonoGame.Extended.Content.Pipeline.dll
 
 #---------------------------------- Content ---------------------------------#
 
@@ -78,6 +78,12 @@
 /processorParam:TextureFormat=Color
 /processorParam:Version=3.8.5.1
 /build:PlayerSanyaIdleAnimation.png
+
+#begin PlayerSanyaIdleJ.json
+/importer:TexturePackerJsonImporter
+/processor:TexturePackerProcessor
+/processorParam:Version=6.1.1.0
+/build:PlayerSanyaIdleJ.json
 
 #begin warrior.jpg
 /importer:TextureImporter

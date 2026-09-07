@@ -1,0 +1,44 @@
+{
+  "frames": [
+    {
+      "filename": "sprite1",
+      "frame": { "x": 13, "y": 2, "w": 28, "h": 48 },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": { "x": 0, "y": 0, "w": 28, "h": 48 },
+      "sourceSize": { "w": 28, "h": 48 }
+    },
+    {
+      "filename": "sprite2",
+      "frame": { "x": 63, "y": 2, "w": 28, "h": 48 },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": { "x": 0, "y": 0, "w": 28, "h": 48 },
+      "sourceSize": { "w": 28, "h": 48 }
+    },
+    {
+      "filename": "sprite3",
+      "frame": { "x": 13, "y": 53, "w": 28, "h": 47 },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": { "x": 0, "y": 0, "w": 28, "h": 47 },
+      "sourceSize": { "w": 28, "h": 47 }
+    },
+    {
+      "filename": "sprite4",
+      "frame": { "x": 63, "y": 54, "w": 28, "h": 46 },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": { "x": 0, "y": 0, "w": 28, "h": 46 },
+      "sourceSize": { "w": 28, "h": 46 }
+    }
+  ],
+  "meta": {
+    "app": "TexturePacker",
+    "version": "1.0",
+    "image": "PLayerSanyaIdleAnimation.png",
+    "format": "RGBA8888",
+    "size": { "w": 512, "h": 512 },
+    "scale": "1"
+  }
+}
