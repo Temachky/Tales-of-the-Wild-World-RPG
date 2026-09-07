@@ -39,7 +39,6 @@ C:\Users\Acer\Desktop\Gamemon\MyMonoGameGame\bin\Debug\net9.0\Autofac.dll
 C:\Users\Acer\Desktop\Gamemon\MyMonoGameGame\bin\Debug\net9.0\MonoGame.Extended.dll
 C:\Users\Acer\Desktop\Gamemon\MyMonoGameGame\bin\Debug\net9.0\MonoGame.Extended.Content.Pipeline.dll
 C:\Users\Acer\Desktop\Gamemon\MyMonoGameGame\bin\Debug\net9.0\Content\warrior.xnb
-C:\Users\Acer\Desktop\Gamemon\MyMonoGameGame\bin\Debug\net9.0\Content\fonemenu.xnb
 C:\Users\Acer\Desktop\Gamemon\MyMonoGameGame\bin\Debug\net9.0\Content\exit.xnb
 C:\Users\Acer\Desktop\Gamemon\MyMonoGameGame\bin\Debug\net9.0\Content\logo.xnb
 C:\Users\Acer\Desktop\Gamemon\MyMonoGameGame\bin\Debug\net9.0\Content\play.xnb

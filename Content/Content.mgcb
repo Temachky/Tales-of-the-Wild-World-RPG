@@ -10,21 +10,9 @@
 
 #-------------------------------- References --------------------------------#
 
+/reference:‪C:\Users\Acer\.nuget\packages\monogame.extended.content.pipeline\6.1.1\lib\net8.0\MonoGame.Extended.Content.Pipeline.dll
 
 #---------------------------------- Content ---------------------------------#
-
-#begin ../../../../Downloads/fonemenu.jpg
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=True
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/processorParam:Version=3.8.5.1
-/build:../../../../Downloads/fonemenu.jpg;fonemenu.jpg
 
 #begin box.png
 /importer:TextureImporter
@@ -77,6 +65,19 @@
 /processorParam:TextureFormat=Color
 /processorParam:Version=3.8.5.1
 /build:play.png
+
+#begin PlayerSanyaIdleAnimation.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/processorParam:Version=3.8.5.1
+/build:PlayerSanyaIdleAnimation.png
 
 #begin warrior.jpg
 /importer:TextureImporter
