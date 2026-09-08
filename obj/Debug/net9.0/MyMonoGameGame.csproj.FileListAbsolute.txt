@@ -44,3 +44,4 @@ C:\Users\Acer\Desktop\Gamemon\MyMonoGameGame\bin\Debug\net9.0\Content\logo.xnb
 C:\Users\Acer\Desktop\Gamemon\MyMonoGameGame\bin\Debug\net9.0\Content\play.xnb
 C:\Users\Acer\Desktop\Gamemon\MyMonoGameGame\obj\Debug\net9.0\MyMonoGameGame.sourcelink.json
 C:\Users\Acer\Desktop\Gamemon\MyMonoGameGame\bin\Debug\net9.0\Content\PlayerSanyaIdleAnimation.xnb
+C:\Users\Acer\Desktop\Gamemon\MyMonoGameGame\bin\Debug\net9.0\Content\PlayerSanyaIdleJ.xnb
