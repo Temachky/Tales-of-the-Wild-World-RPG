@@ -31,7 +31,7 @@ namespace MyMonoGameGame
 
             // подсасывание контента
             _spriteBatch = new SpriteBatch(GraphicsDevice);
-            player = new Player(Content.Load<Texture2D>("warrior"), new RectangleF(0,0,100,100), game);
+            player = new Player(new RectangleF(0, 0,100,100), game);
               grisha1 = new Sprite(Content.Load<Texture2D>("box"), new RectangleF(100,100,100,100));
                 grisha2 = new Sprite(Content.Load<Texture2D>("box"), new RectangleF(-100,-100,100,100));
             base.LoadContent();
@@ -54,7 +54,7 @@ namespace MyMonoGameGame
 
             _spriteBatch.Begin(transformMatrix: _camera.GetViewMatrix(), samplerState: SamplerState.PointClamp);
             //  отрисовка
-            _spriteBatch.Draw(player.texture, new Vector2(player.pos.X, player.pos.Y), null, Color.White, 0F, Vector2.Zero, new Vector2(0.15f, 0.15f), SpriteEffects.None, 0F);
+           
             _spriteBatch.Draw(grisha1.texture, (Rectangle)grisha1.pos, Color.White);
             _spriteBatch.Draw(grisha2.texture, (Rectangle)grisha2.pos, Color.White);
             player.DrawLogic(_spriteBatch, _camera);

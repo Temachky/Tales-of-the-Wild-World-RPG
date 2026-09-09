@@ -1,7 +1,5 @@
 
 using System;
-using System.Net.Mime;
-using System.Runtime.InteropServices;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
@@ -25,12 +23,10 @@ namespace MyMonoGameGame
         AnimationController idleController;
         // скорость (горизонтальная и вертикальная)
      Vector2 velocity = new(0,0);
-     public Texture2D texture;
      public RectangleF pos;
      ContentManager Content;
-       public Player(Texture2D tex, RectangleF pos, Game game)
+       public Player(RectangleF pos, Game game)
         {
-            this.texture = tex;
             this.pos = pos;
             Content = new ContentManager(game.Services);
             Content.RootDirectory = "Content";
@@ -88,7 +84,7 @@ namespace MyMonoGameGame
         {
             Texture2DRegion CurrentFrame = _spriteSheet.TextureAtlas[idleController.CurrentFrame];
 
-            _spriteBatch.Draw(CurrentFrame.Texture, Vector2.Zero, CurrentFrame.Bounds, Color.White, 0F, new Vector2(CurrentFrame.Width / 2, CurrentFrame.Height), Vector2.One, SpriteEffects.None, 0F);
+            _spriteBatch.Draw(CurrentFrame.Texture, new Vector2(pos.X, pos.Y), CurrentFrame.Bounds, Color.White, 0F, new Vector2(CurrentFrame.Width / 2, CurrentFrame.Height), Vector2.One, SpriteEffects.None, 0F);
             
             
         }
