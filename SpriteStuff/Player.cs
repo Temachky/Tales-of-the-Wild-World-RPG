@@ -12,6 +12,7 @@ namespace MyMonoGameGame
 {
     public class Player
     {
+        bool IsNotMoving = true;
         // максимальная скорость котрую можно развить
         float maxspeed = 3F;
         // шаг интерполяции
@@ -40,10 +41,12 @@ namespace MyMonoGameGame
             _spriteSheet.DefineAnimation("idle", builder =>
             {
                 builder.IsLooping(true)
-                .AddFrame("sprite1",TimeSpan.FromSeconds(0.1f))
+                .AddFrame("sprite1",TimeSpan.FromSeconds(0.3f))
                 .AddFrame("sprite2",TimeSpan.FromSeconds(0.1f))
                 .AddFrame("sprite3",TimeSpan.FromSeconds(0.1f))
-                .AddFrame("sprite4",TimeSpan.FromSeconds(0.1f));
+                .AddFrame("sprite4",TimeSpan.FromSeconds(0.1f))
+                .AddFrame("sprite3",TimeSpan.FromSeconds(0.1f))
+                .AddFrame("sprite2",TimeSpan.FromSeconds(0.1f));
 
             });
         
@@ -57,16 +60,25 @@ namespace MyMonoGameGame
            targetSpeedX = 0F;
            targetSpeedY = 0F;
 
-          if(Keyboard.GetState().IsKeyDown(Keys.D))
+          if(Keyboard.GetState().IsKeyDown(Keys.D)){
         // разгоняем до максимумы (вправо)
+           IsNotMoving = false;
            targetSpeedX = maxspeed;
-          else if(Keyboard.GetState().IsKeyDown(Keys.A))
+          } 
+          else if(Keyboard.GetState().IsKeyDown(Keys.A)){
         // разгоняем до максимума (влево)
+           IsNotMoving = false;
            targetSpeedX = -maxspeed;
-          if(Keyboard.GetState().IsKeyDown(Keys.S))
-           targetSpeedY = maxspeed;            
-          else if(Keyboard.GetState().IsKeyDown(Keys.W)) 
+          } 
+           else if(Keyboard.GetState().IsKeyDown(Keys.S)){
+           IsNotMoving = false;
+           targetSpeedY = maxspeed;
+          }  
+           else if(Keyboard.GetState().IsKeyDown(Keys.W)){ 
+           IsNotMoving = false;
            targetSpeedY = -maxspeed;
+          } else {IsNotMoving = true;}
+          
         
         // текущая скорость с помощью интерполяции (нынешняя скорость, макс скорость, шаг интерполяции) интерполяция всегда плавно подгоняет speed к targetspeed
          velocity.X = MathHelper.Lerp(velocity.X, targetSpeedX, lerp);
@@ -74,6 +86,7 @@ namespace MyMonoGameGame
         //  меняем позици. в зависимости от скорости
          pos.X += velocity.X;
          pos.Y += velocity.Y;
+
       
         }
         public void UpdateLogic(GameTime gametime)
@@ -81,12 +94,12 @@ namespace MyMonoGameGame
             idleController.Update(gametime);
         }
         public void DrawLogic(SpriteBatch _spriteBatch, OrthographicCamera _camera)
-        {
+        {  if(IsNotMoving) {
             Texture2DRegion CurrentFrame = _spriteSheet.TextureAtlas[idleController.CurrentFrame];
 
             _spriteBatch.Draw(CurrentFrame.Texture, new Vector2(pos.X, pos.Y), CurrentFrame.Bounds, Color.White, 0F, new Vector2(CurrentFrame.Width / 2, CurrentFrame.Height), Vector2.One, SpriteEffects.None, 0F);
             
-            
+            }
         }
     }
 }
