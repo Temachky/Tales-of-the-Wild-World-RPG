@@ -85,6 +85,25 @@
 /processorParam:Version=6.1.1.0
 /build:PlayerSanyaIdleJ.json
 
+#begin PlayerSanyaSouthAnimation.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/processorParam:Version=3.8.5.1
+/build:PlayerSanyaSouthAnimation.png
+
+#begin PlayerSanyaSouthJ.json
+/importer:TexturePackerJsonImporter
+/processor:TexturePackerProcessor
+/processorParam:Version=6.1.1.0
+/build:PlayerSanyaSouthJ.json
+
 #begin warrior.jpg
 /importer:TextureImporter
 /processor:TextureProcessor

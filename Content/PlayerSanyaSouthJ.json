@@ -1,0 +1,52 @@
+{
+  "frames": [
+    {
+      "filename": "sprite_1.png",
+      "frame": {"x": 0, "y": 0, "w": 50, "h": 50},
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {"x": 0, "y": 0, "w": 50, "h": 50},
+      "sourceSize": {"w": 50, "h": 50}
+    },
+    {
+      "filename": "sprite_2.png",
+      "frame": {"x": 50, "y": 0, "w": 50, "h": 50},
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {"x": 0, "y": 0, "w": 50, "h": 50},
+      "sourceSize": {"w": 50, "h": 50}
+    },
+    {
+      "filename": "sprite_3.png",
+      "frame": {"x": 100, "y": 0, "w": 50, "h": 50},
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {"x": 0, "y": 0, "w": 50, "h": 50},
+      "sourceSize": {"w": 50, "h": 50}
+    },
+    {
+      "filename": "sprite_4.png",
+      "frame": {"x": 150, "y": 0, "w": 50, "h": 50},
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {"x": 0, "y": 0, "w": 50, "h": 50},
+      "sourceSize": {"w": 50, "h": 50}
+    },
+    {
+      "filename": "sprite_5.png",
+      "frame": {"x": 0, "y": 50, "w": 50, "h": 50},
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {"x": 0, "y": 0, "w": 50, "h": 50},
+      "sourceSize": {"w": 50, "h": 50}
+    }
+  ],
+  "meta": {
+    "app": "TexturePacker",
+    "version": "1.0",
+    "image": "PlayerSanyaSouthAnimation.png",
+    "format": "RGBA8888",
+    "size": {"w": 200, "h": 100},
+    "scale": "1"
+  }
+}

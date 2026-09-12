@@ -10,9 +10,13 @@
     <File>C:/Users/Acer/Desktop/Gamemon/MyMonoGameGame/Content/play.png</File>
     <File>C:/Users/Acer/Desktop/Gamemon/MyMonoGameGame/Content/PlayerSanyaIdleAnimation.png</File>
     <File>C:/Users/Acer/Desktop/Gamemon/MyMonoGameGame/Content/PlayerSanyaIdleJ.json</File>
+    <File>C:/Users/Acer/Desktop/Gamemon/MyMonoGameGame/Content/PlayerSanyaSouthAnimation.png</File>
+    <File>C:/Users/Acer/Desktop/Gamemon/MyMonoGameGame/Content/PlayerSanyaSouthJ.json</File>
     <File>C:/Users/Acer/Desktop/Gamemon/MyMonoGameGame/Content/warrior.jpg</File>
   </SourceFiles>
   <DestFiles>
+    <File xsi:nil="true" />
+    <File xsi:nil="true" />
     <File xsi:nil="true" />
     <File xsi:nil="true" />
     <File xsi:nil="true" />
