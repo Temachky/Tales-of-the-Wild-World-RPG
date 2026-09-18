@@ -38,12 +38,9 @@ C:\Users\Acer\Desktop\Gamemon\MyMonoGameGame\bin\Debug\net9.0\Content\box.xnb
 C:\Users\Acer\Desktop\Gamemon\MyMonoGameGame\bin\Debug\net9.0\Autofac.dll
 C:\Users\Acer\Desktop\Gamemon\MyMonoGameGame\bin\Debug\net9.0\MonoGame.Extended.dll
 C:\Users\Acer\Desktop\Gamemon\MyMonoGameGame\bin\Debug\net9.0\MonoGame.Extended.Content.Pipeline.dll
-C:\Users\Acer\Desktop\Gamemon\MyMonoGameGame\bin\Debug\net9.0\Content\warrior.xnb
 C:\Users\Acer\Desktop\Gamemon\MyMonoGameGame\bin\Debug\net9.0\Content\exit.xnb
 C:\Users\Acer\Desktop\Gamemon\MyMonoGameGame\bin\Debug\net9.0\Content\logo.xnb
 C:\Users\Acer\Desktop\Gamemon\MyMonoGameGame\bin\Debug\net9.0\Content\play.xnb
 C:\Users\Acer\Desktop\Gamemon\MyMonoGameGame\obj\Debug\net9.0\MyMonoGameGame.sourcelink.json
-C:\Users\Acer\Desktop\Gamemon\MyMonoGameGame\bin\Debug\net9.0\Content\PlayerSanyaIdleAnimation.xnb
-C:\Users\Acer\Desktop\Gamemon\MyMonoGameGame\bin\Debug\net9.0\Content\PlayerSanyaIdleJ.xnb
-C:\Users\Acer\Desktop\Gamemon\MyMonoGameGame\bin\Debug\net9.0\Content\PlayerSanyaSouthAnimation.xnb
-C:\Users\Acer\Desktop\Gamemon\MyMonoGameGame\bin\Debug\net9.0\Content\PlayerSanyaSouthJ.xnb
+C:\Users\Acer\Desktop\Gamemon\MyMonoGameGame\bin\Debug\net9.0\Content\PlayerAnimtions-texture.xnb
+C:\Users\Acer\Desktop\Gamemon\MyMonoGameGame\bin\Debug\net9.0\Content\PlayerAnimtions.xnb

@@ -14,6 +14,10 @@ namespace MyMonoGameGame
     public class Scene : GameScreen
     {
         // сюда спрайты
+        RectangleF UpBound;
+        RectangleF DownBound;
+        RectangleF RightBound;
+        RectangleF LeftBound;
         Sprite grisha1;
         Sprite grisha2;
         Player player;

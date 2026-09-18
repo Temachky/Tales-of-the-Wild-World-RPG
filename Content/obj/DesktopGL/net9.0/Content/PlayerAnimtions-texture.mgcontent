@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <PipelineBuildEvent xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
-  <SourceFile>C:/Users/Acer/Desktop/Gamemon/MyMonoGameGame/Content/PlayerSanyaIdleAnimation.png</SourceFile>
-  <SourceTime>2026-09-06T22:26:06.9483398+10:00</SourceTime>
-  <DestFile>C:/Users/Acer/Desktop/Gamemon/MyMonoGameGame/Content/bin/DesktopGL/PlayerSanyaIdleAnimation.xnb</DestFile>
-  <DestTime>2026-09-07T22:36:56.3963052+10:00</DestTime>
+  <SourceFile>C:/Users/Acer/Desktop/Gamemon/MyMonoGameGame/Content/PlayerAnimtions-texture.png</SourceFile>
+  <SourceTime>2026-09-18T16:01:25.5560717+10:00</SourceTime>
+  <DestFile>C:/Users/Acer/Desktop/Gamemon/MyMonoGameGame/Content/bin/DesktopGL/Content/PlayerAnimtions-texture.xnb</DestFile>
+  <DestTime>2026-09-18T16:44:29.2827388+10:00</DestTime>
   <Importer>TextureImporter</Importer>
   <ImporterTime>2026-08-15T07:50:10+10:00</ImporterTime>
   <Processor>TextureProcessor</Processor>

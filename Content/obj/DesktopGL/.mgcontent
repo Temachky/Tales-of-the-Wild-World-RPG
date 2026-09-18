@@ -8,16 +8,10 @@
     <File>C:/Users/Acer/Desktop/Gamemon/MyMonoGameGame/Content/exit.png</File>
     <File>C:/Users/Acer/Desktop/Gamemon/MyMonoGameGame/Content/logo.png</File>
     <File>C:/Users/Acer/Desktop/Gamemon/MyMonoGameGame/Content/play.png</File>
-    <File>C:/Users/Acer/Desktop/Gamemon/MyMonoGameGame/Content/PlayerSanyaIdleAnimation.png</File>
-    <File>C:/Users/Acer/Desktop/Gamemon/MyMonoGameGame/Content/PlayerSanyaIdleJ.json</File>
-    <File>C:/Users/Acer/Desktop/Gamemon/MyMonoGameGame/Content/PlayerSanyaSouthAnimation.png</File>
-    <File>C:/Users/Acer/Desktop/Gamemon/MyMonoGameGame/Content/PlayerSanyaSouthJ.json</File>
-    <File>C:/Users/Acer/Desktop/Gamemon/MyMonoGameGame/Content/warrior.jpg</File>
+    <File>C:/Users/Acer/Desktop/Gamemon/MyMonoGameGame/Content/PlayerAnimtions-texture.png</File>
+    <File>C:/Users/Acer/Desktop/Gamemon/MyMonoGameGame/Content/PlayerAnimtions.json</File>
   </SourceFiles>
   <DestFiles>
-    <File xsi:nil="true" />
-    <File xsi:nil="true" />
-    <File xsi:nil="true" />
     <File xsi:nil="true" />
     <File xsi:nil="true" />
     <File xsi:nil="true" />

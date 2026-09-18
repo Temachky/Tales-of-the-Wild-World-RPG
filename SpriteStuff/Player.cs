@@ -1,19 +1,19 @@
 
 using System;
+using System.Data.Common;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 using MonoGame.Extended;
 using MonoGame.Extended.Animations;
+using MonoGame.Extended.Collisions;
 using MonoGame.Extended.Graphics;
 
 namespace MyMonoGameGame
 {
-    public class Player
+    public class Player : ICollisionActor
     {
-        bool IsNotMoving = true;
-        bool IsMovingSouth = false;
         // максимальная скорость котрую можно развить
         float maxspeed = 3F;
         // шаг интерполяции
@@ -21,16 +21,19 @@ namespace MyMonoGameGame
         // еще одна скорость
         float targetSpeedX;
         float targetSpeedY;
-        SpriteSheet _spriteSheet;
-        SpriteSheet _spriteSheetRun;
-        AnimationController idleController;
-        AnimationController southController;
+        int Id;
+        CollisionShape2D Shape;
+        int ICollisionActor.Id => Id;
+        CollisionShape2D ICollisionActor.Shape => Shape;
         // скорость (горизонтальная и вертикальная)
-     Vector2 velocity = new(0,0);
-     public RectangleF pos;
-     ContentManager Content;
+        Vector2 velocity = new(0,0);
+        public RectangleF pos;
+        ContentManager Content;
+        private AnimatedSprite _player;
        public Player(RectangleF pos, Game game)
         {
+           Shape = new CollisionShape2D(new BoundingBox2D(new Vector2(pos.X, pos.Y), new Vector2(pos.X + 50f, pos.Y + 50f)));
+            Id = System.HashCode.Combine(System.Guid.NewGuid());
             this.pos = pos;
             Content = new ContentManager(game.Services);
             Content.RootDirectory = "Content";
@@ -38,86 +41,111 @@ namespace MyMonoGameGame
 
         public void LoadPlayer()
         {
-            Texture2DAtlas atlasSouth = Content.Load<Texture2DAtlas>("PlayerSanyaSouthJ");
-            _spriteSheetRun = new SpriteSheet("PlayerSanyaIdleAnimation", atlasSouth);
-
-            _spriteSheetRun.DefineAnimation("south", builder =>
-            {
-                builder.IsLooping(true)
-                .AddFrame("sprite_1",TimeSpan.FromSeconds(0.3f))
-                .AddFrame("sprite_2",TimeSpan.FromSeconds(0.1f))
-                .AddFrame("sprite_3",TimeSpan.FromSeconds(0.1f))
-                //.AddFrame("sprite_4",TimeSpan.FromSeconds(0.1f))
-                .AddFrame("sprite_5",TimeSpan.FromSeconds(0.1f))
-                //.AddFrame("sprite_4",TimeSpan.FromSeconds(0.1f))
-                .AddFrame("sprite_3",TimeSpan.FromSeconds(0.1f))
-                .AddFrame("sprite_2",TimeSpan.FromSeconds(0.1f));
-
-            });
-
-            SpriteSheetAnimation southAnimtion = _spriteSheetRun.GetAnimation("south");
-            southController = new AnimationController(southAnimtion);
-
-            Texture2DAtlas atlasIdle = Content.Load<Texture2DAtlas>("PlayerSanyaIdleJ");
-            _spriteSheet = new SpriteSheet("PlayerSanyaIdleAnimation", atlasIdle);
+            Texture2DAtlas atlas = Content.Load<Texture2DAtlas>("PlayerAnimtions");
+            SpriteSheet _spriteSheet = new SpriteSheet("PlayerAnimtions-texture", atlas);
 
             _spriteSheet.DefineAnimation("idle", builder =>
             {
                 builder.IsLooping(true)
-                .AddFrame("sprite1",TimeSpan.FromSeconds(0.3f))
-                .AddFrame("sprite2",TimeSpan.FromSeconds(0.1f))
-                .AddFrame("sprite3",TimeSpan.FromSeconds(0.1f))
-                .AddFrame("sprite4",TimeSpan.FromSeconds(0.1f))
-                .AddFrame("sprite3",TimeSpan.FromSeconds(0.1f))
-                .AddFrame("sprite2",TimeSpan.FromSeconds(0.1f));
-
+                .AddFrame("idle1", TimeSpan.FromSeconds(0.1))
+                .AddFrame("idle2", TimeSpan.FromSeconds(0.1))
+                .AddFrame("idle3", TimeSpan.FromSeconds(0.1))
+                .AddFrame("idle4", TimeSpan.FromSeconds(0.1))
+                .AddFrame("idle3", TimeSpan.FromSeconds(0.1))
+                .AddFrame("idle2", TimeSpan.FromSeconds(0.1));
             });
-        
-            SpriteSheetAnimation idleAnimtion = _spriteSheet.GetAnimation("idle");
-            idleController = new AnimationController(idleAnimtion);
-        }
-// движение
-        public void Move()
+
+             _spriteSheet.DefineAnimation("backward", builder =>
+            {
+                builder.IsLooping(true)
+                .AddFrame("runBackward1", TimeSpan.FromSeconds(0.1))
+                .AddFrame("runBackward2", TimeSpan.FromSeconds(0.1))
+                .AddFrame("runBackward3", TimeSpan.FromSeconds(0.1))
+                .AddFrame("runBackward4", TimeSpan.FromSeconds(0.1))
+                .AddFrame("runBackward5", TimeSpan.FromSeconds(0.1))
+                .AddFrame("runBackward4", TimeSpan.FromSeconds(0.1))
+                .AddFrame("runBackward3", TimeSpan.FromSeconds(0.1))
+                .AddFrame("runBackward2", TimeSpan.FromSeconds(0.1));
+            });
+
+             _spriteSheet.DefineAnimation("forward", builder =>
+            {
+                builder.IsLooping(true)
+                .AddFrame("runForward1", TimeSpan.FromSeconds(0.1))
+                .AddFrame("runForward2", TimeSpan.FromSeconds(0.1))
+                .AddFrame("runForward3", TimeSpan.FromSeconds(0.1))
+                .AddFrame("runForward4", TimeSpan.FromSeconds(0.1))
+                .AddFrame("runForward5", TimeSpan.FromSeconds(0.1))
+                .AddFrame("runForward4", TimeSpan.FromSeconds(0.1))
+                .AddFrame("runForward3", TimeSpan.FromSeconds(0.1))
+                .AddFrame("runForward2", TimeSpan.FromSeconds(0.1));
+            });
+
+             _spriteSheet.DefineAnimation("south", builder =>
+            {
+                builder.IsLooping(true)
+                .AddFrame("runSouth1", TimeSpan.FromSeconds(0.1))
+                .AddFrame("runSouth2", TimeSpan.FromSeconds(0.1))
+                .AddFrame("runSouth3", TimeSpan.FromSeconds(0.1))
+                .AddFrame("runSouth4", TimeSpan.FromSeconds(0.1))
+                .AddFrame("runSouth5", TimeSpan.FromSeconds(0.1))
+                .AddFrame("runSouth4", TimeSpan.FromSeconds(0.1))
+                .AddFrame("runSouth3", TimeSpan.FromSeconds(0.1))
+                .AddFrame("runSouth2", TimeSpan.FromSeconds(0.1));
+            });
+
+             _spriteSheet.DefineAnimation("west", builder =>
+            {
+                builder.IsLooping(true)
+                .AddFrame("runWest1", TimeSpan.FromSeconds(0.1))
+                .AddFrame("runWest2", TimeSpan.FromSeconds(0.1))
+                .AddFrame("runWest3", TimeSpan.FromSeconds(0.1))
+                .AddFrame("runWest4", TimeSpan.FromSeconds(0.1))
+                .AddFrame("runWest5", TimeSpan.FromSeconds(0.1))
+                .AddFrame("runWest4", TimeSpan.FromSeconds(0.1))
+                .AddFrame("runWest3", TimeSpan.FromSeconds(0.1))
+                .AddFrame("runWest2", TimeSpan.FromSeconds(0.1));
+
+                _player = new AnimatedSprite(_spriteSheet, "idle");
+                _player.Origin = new Vector2(_player.Size.X / 2, _player.Size.Y /2);
+            });
+        }   
+         public void Move()
         {
             // всегда ставим скорость на ноль
            targetSpeedX = 0F;
            targetSpeedY = 0F;
+
+           string NextAnimation = _player.CurrentAnimation;
+
+           var KeyBoardState = Keyboard.GetState();
          
-          if(Keyboard.GetState().IsKeyDown(Keys.D)){
+          if(KeyBoardState.IsKeyDown(Keys.D)){
         // разгоняем до максимумы (вправо)
            targetSpeedX = maxspeed;
+           NextAnimation = "south";
           }
-          else if(Keyboard.GetState().IsKeyDown(Keys.A)){
+          else if(KeyBoardState.IsKeyDown(Keys.A)){
         // разгоняем до максимума (влево)
            targetSpeedX = -maxspeed;
-          } 
-           if(Keyboard.GetState().IsKeyDown(Keys.S)){
+           NextAnimation = "west";
+          }
+
+           if(KeyBoardState.IsKeyDown(Keys.S)){
            targetSpeedY = maxspeed;
+           NextAnimation = "forward";
           }  
-           else if(Keyboard.GetState().IsKeyDown(Keys.W)){ 
+           else if(KeyBoardState.IsKeyDown(Keys.W)){ 
            targetSpeedY = -maxspeed;
+           NextAnimation = "backward";
           } 
-        
-           if (targetSpeedX == 0F && targetSpeedY == 0F)
-             {
-            IsNotMoving = true;
-            IsMovingSouth = false; 
-            }
-            else
-            {
-           IsNotMoving = false;
-        
-            if (targetSpeedX > 0)
-            {
-            IsMovingSouth = true;
-            }
-            else
-            {
-            IsMovingSouth = false; 
-            }
-            }
-          
-        
+
+          if(targetSpeedX == 0 && targetSpeedY == 0)
+          NextAnimation = "idle";
+
+          if(_player.CurrentAnimation != NextAnimation)
+          _player.SetAnimation(NextAnimation);
+
         // текущая скорость с помощью интерполяции (нынешняя скорость, макс скорость, шаг интерполяции) интерполяция всегда плавно подгоняет speed к targetspeed
          velocity.X = MathHelper.Lerp(velocity.X, targetSpeedX, lerp);
          velocity.Y = MathHelper.Lerp(velocity.Y, targetSpeedY, lerp);
@@ -125,30 +153,17 @@ namespace MyMonoGameGame
         //  меняем позици. в зависимости от скорости
          pos.X += velocity.X;
          pos.Y += velocity.Y;
-
-      
         }
+        
         public void UpdateLogic(GameTime gametime)
         {
-            idleController.Update(gametime);
-            southController.Update(gametime);
+              _player.Update(gametime);
         }
+
         public void DrawLogic(SpriteBatch _spriteBatch, OrthographicCamera _camera)
-        {  if(IsNotMoving) {
-            Texture2DRegion CurrentFrame = _spriteSheet.TextureAtlas[idleController.CurrentFrame];
-
-            _spriteBatch.Draw(CurrentFrame.Texture, new Vector2(pos.X, pos.Y), CurrentFrame.Bounds, Color.White, 0F, new Vector2(CurrentFrame.Width / 2, CurrentFrame.Height), Vector2.One, SpriteEffects.None, 0F);
-            
-            }
-
-            if(IsMovingSouth)
-            {
-                Texture2DRegion CurrentFrame = _spriteSheetRun.TextureAtlas[southController.CurrentFrame];
-
-                  _spriteBatch.Draw(CurrentFrame.Texture, new Vector2(pos.X, pos.Y), CurrentFrame.Bounds, Color.White, 0F, new Vector2(CurrentFrame.Width / 2, CurrentFrame.Height), Vector2.One, SpriteEffects.None, 0F);
-            
-
-            }
+        {           
+            _spriteBatch.Draw(_player, new Vector2(pos.X, pos.Y), 0f, Vector2.One);
+ 
         }
     }
 }
