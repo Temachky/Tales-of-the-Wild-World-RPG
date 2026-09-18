@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("MyMonoGameGame")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+84b4b7d7b8b4e40493eda8aaca26c717e90e3819")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+b93fa86908f61e65f664cf6a5c4bdd1029186306")]
 [assembly: System.Reflection.AssemblyProductAttribute("MyMonoGameGame")]
 [assembly: System.Reflection.AssemblyTitleAttribute("MyMonoGameGame")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
