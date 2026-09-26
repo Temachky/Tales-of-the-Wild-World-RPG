@@ -1,8 +1,4 @@
-
-using System.Runtime.InteropServices;
-using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using Microsoft.Xna.Framework.Input;
 using MonoGame.Extended;
 
 namespace MyMonoGameGame
@@ -19,6 +15,7 @@ namespace MyMonoGameGame
 
        public Sprite(Texture2D tex, RectangleF pos)
         {
+        
             this.texture = tex;
             this.pos = pos;
         }   

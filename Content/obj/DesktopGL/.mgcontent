@@ -10,8 +10,14 @@
     <File>C:/Users/Acer/Desktop/Gamemon/MyMonoGameGame/Content/play.png</File>
     <File>C:/Users/Acer/Desktop/Gamemon/MyMonoGameGame/Content/PlayerAnimtions-texture.png</File>
     <File>C:/Users/Acer/Desktop/Gamemon/MyMonoGameGame/Content/PlayerAnimtions.json</File>
+    <File>C:/Users/Acer/Desktop/Gamemon/MyMonoGameGame/Content/stationObjects.png</File>
+    <File>C:/Users/Acer/Desktop/Gamemon/MyMonoGameGame/Content/stationPlate.png</File>
+    <File>C:/Users/Acer/Desktop/Gamemon/MyMonoGameGame/Content/stationStolb.png</File>
   </SourceFiles>
   <DestFiles>
+    <File xsi:nil="true" />
+    <File xsi:nil="true" />
+    <File xsi:nil="true" />
     <File xsi:nil="true" />
     <File xsi:nil="true" />
     <File xsi:nil="true" />

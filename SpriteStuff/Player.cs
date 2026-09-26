@@ -1,18 +1,15 @@
 
 using System;
-using System.Data.Common;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 using MonoGame.Extended;
-using MonoGame.Extended.Animations;
-using MonoGame.Extended.Collisions;
 using MonoGame.Extended.Graphics;
 
 namespace MyMonoGameGame
 {
-    public class Player : ICollisionActor
+    public class Player
     {
         // максимальная скорость котрую можно развить
         float maxspeed = 3F;
@@ -21,19 +18,15 @@ namespace MyMonoGameGame
         // еще одна скорость
         float targetSpeedX;
         float targetSpeedY;
-        int Id;
-        CollisionShape2D Shape;
-        int ICollisionActor.Id => Id;
-        CollisionShape2D ICollisionActor.Shape => Shape;
         // скорость (горизонтальная и вертикальная)
         Vector2 velocity = new(0,0);
         public RectangleF pos;
         ContentManager Content;
         private AnimatedSprite _player;
-       public Player(RectangleF pos, Game game)
+        public RectangleF bounds;
+       public Player(RectangleF pos, Game game, RectangleF bounds)
         {
-           Shape = new CollisionShape2D(new BoundingBox2D(new Vector2(pos.X, pos.Y), new Vector2(pos.X + 50f, pos.Y + 50f)));
-            Id = System.HashCode.Combine(System.Guid.NewGuid());
+            this.bounds = bounds;
             this.pos = pos;
             Content = new ContentManager(game.Services);
             Content.RootDirectory = "Content";
@@ -41,6 +34,7 @@ namespace MyMonoGameGame
 
         public void LoadPlayer()
         {
+            // регестрируем анимации
             Texture2DAtlas atlas = Content.Load<Texture2DAtlas>("PlayerAnimtions");
             SpriteSheet _spriteSheet = new SpriteSheet("PlayerAnimtions-texture", atlas);
 
@@ -107,7 +101,7 @@ namespace MyMonoGameGame
                 .AddFrame("runWest2", TimeSpan.FromSeconds(0.1));
 
                 _player = new AnimatedSprite(_spriteSheet, "idle");
-                _player.Origin = new Vector2(_player.Size.X / 2, _player.Size.Y /2);
+                _player.Origin = new Vector2(_player.Size.X / 2, _player.Size.Y / 2);
             });
         }   
          public void Move()
@@ -158,6 +152,9 @@ namespace MyMonoGameGame
         public void UpdateLogic(GameTime gametime)
         {
               _player.Update(gametime);
+            // подгоняем хитбокс по позицию игрока
+              bounds.X = pos.X - 5;
+              bounds.Y = pos.Y + 4;
         }
 
         public void DrawLogic(SpriteBatch _spriteBatch, OrthographicCamera _camera)
