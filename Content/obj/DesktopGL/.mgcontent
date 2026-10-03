@@ -4,6 +4,7 @@
   <Platform>DesktopGL</Platform>
   <Config />
   <SourceFiles>
+    <File>C:/Users/Acer/Desktop/Gamemon/MyMonoGameGame/Content/BackgroundStation.png</File>
     <File>C:/Users/Acer/Desktop/Gamemon/MyMonoGameGame/Content/box.png</File>
     <File>C:/Users/Acer/Desktop/Gamemon/MyMonoGameGame/Content/exit.png</File>
     <File>C:/Users/Acer/Desktop/Gamemon/MyMonoGameGame/Content/logo.png</File>
@@ -15,6 +16,7 @@
     <File>C:/Users/Acer/Desktop/Gamemon/MyMonoGameGame/Content/stationStolb.png</File>
   </SourceFiles>
   <DestFiles>
+    <File xsi:nil="true" />
     <File xsi:nil="true" />
     <File xsi:nil="true" />
     <File xsi:nil="true" />

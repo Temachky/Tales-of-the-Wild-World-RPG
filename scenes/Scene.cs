@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -12,6 +11,7 @@ namespace MyMonoGameGame
     public class Scene : GameScreen
     {
         // сюда спрайты   
+        Sprite Background;
         Sprite stationSlolb;
         Sprite stationPlate;
         Sprite stationObjects;
@@ -20,8 +20,6 @@ namespace MyMonoGameGame
         Sprite boundLeft;
         Sprite boundUp;
         List<Sprite> walls = new List<Sprite>();     
-        Sprite grisha1;
-        Sprite grisha2;
         Player player;
         SpriteBatch _spriteBatch;
         OrthographicCamera _camera;
@@ -39,22 +37,25 @@ namespace MyMonoGameGame
             // подсасывание контента
             _spriteBatch = new SpriteBatch(GraphicsDevice);
 
-            boundDown = new Sprite(null, new RectangleF(-600,300,1000,100));
-            boundRight = new Sprite(null, new RectangleF(300,-200,100,500));
-            boundUp = new Sprite(null, new RectangleF(-600,-200,1000,100));
-            boundLeft = new Sprite(null, new RectangleF(-600,-200,100,500));
+            Background = new Sprite(Content.Load<Texture2D>("BackgroundStation"), new RectangleF(-400,-250,500,250));
+
+            boundDown = new Sprite(null, new RectangleF(-400,132,1000,100));
+            boundRight = new Sprite(null, new RectangleF(490,-200,100,500));
+            boundUp = new Sprite(null, new RectangleF(-400,-200,1000,100));
+            boundLeft = new Sprite(null, new RectangleF(-96,-200,100,500));
+
+            stationObjects = new Sprite(Content.Load<Texture2D>("stationObjects"), new RectangleF(0, -105, 500, 250));
+            stationPlate = new Sprite(Content.Load<Texture2D>("stationPlate"), new RectangleF(0, -105, 500, 250));
+            stationSlolb = new Sprite(Content.Load<Texture2D>("stationStolb"), new RectangleF(0, -105, 500, 250));
         
             player = new Player(new RectangleF(0, 0, 0, 0), game, new RectangleF(0, 0, 10, 20));
-              grisha1 = new Sprite(Content.Load<Texture2D>("box"), new RectangleF(100,100,50,50));
-                grisha2 = new Sprite(Content.Load<Texture2D>("box"), new RectangleF(-100,-100,50,50));
+           
             base.LoadContent();
             player.LoadPlayer();
-            walls.Add(grisha1);
             walls.Add(boundDown);
             walls.Add(boundRight);
             walls.Add(boundLeft);
             walls.Add(boundUp);
-            walls.Add(grisha2);
         }
         public override void Update(GameTime gameTime)
         {
@@ -99,12 +100,34 @@ namespace MyMonoGameGame
 
             _spriteBatch.Begin(transformMatrix: _camera.GetViewMatrix(), samplerState: SamplerState.PointClamp);
             //  отрисовка
-            _spriteBatch.Draw(pixel, (Rectangle)boundDown.pos , Color.White * 0.4f);
-            _spriteBatch.Draw(pixel, (Rectangle)boundRight.pos, Color.White * 0.4f);
-            _spriteBatch.Draw(pixel, (Rectangle)boundLeft.pos, Color.White * 0.4f);
-            _spriteBatch.Draw(pixel, (Rectangle)boundUp.pos, Color.White * 0.4f);
-            _spriteBatch.Draw(grisha1.texture, (Rectangle)grisha1.pos, Color.White);
-            _spriteBatch.Draw(grisha2.texture, (Rectangle)grisha2.pos, Color.White);
+            // _spriteBatch.Draw(pixel, (Rectangle)boundDown.pos , Color.White * 0.4f);
+            // _spriteBatch.Draw(pixel, (Rectangle)boundRight.pos, Color.White * 0.4f);
+            // _spriteBatch.Draw(pixel, (Rectangle)boundLeft.pos, Color.White * 0.4f);
+            // _spriteBatch.Draw(pixel, (Rectangle)boundUp.pos, Color.White * 0.4f);
+            // задний фон
+            for(bool IsEnd = false; IsEnd == true;)
+            {
+                int x = -400;
+                int y = -250;
+                
+                for(;;){
+                 _spriteBatch.Draw(Background.texture, new Rectangle(x, y, 500, 250), Color.White);
+                  x += 500;
+
+                 if (x >= 600)
+                  { x = -400;
+                   y += -y;}
+
+                 if (y >= 500)
+                  IsEnd = true;
+                  break;
+
+                }
+            }
+
+            _spriteBatch.Draw(stationPlate.texture, (Rectangle)stationPlate.pos, Color.White);
+            _spriteBatch.Draw(stationObjects.texture, (Rectangle)stationObjects.pos, Color.White);
+            _spriteBatch.Draw(stationSlolb.texture, (Rectangle)stationSlolb.pos, Color.White);
 
             player.DrawLogic(_spriteBatch, _camera);
             

@@ -44,3 +44,7 @@ C:\Users\Acer\Desktop\Gamemon\MyMonoGameGame\bin\Debug\net9.0\Content\play.xnb
 C:\Users\Acer\Desktop\Gamemon\MyMonoGameGame\obj\Debug\net9.0\MyMonoGameGame.sourcelink.json
 C:\Users\Acer\Desktop\Gamemon\MyMonoGameGame\bin\Debug\net9.0\Content\PlayerAnimtions-texture.xnb
 C:\Users\Acer\Desktop\Gamemon\MyMonoGameGame\bin\Debug\net9.0\Content\PlayerAnimtions.xnb
+C:\Users\Acer\Desktop\Gamemon\MyMonoGameGame\bin\Debug\net9.0\Content\stationObjects.xnb
+C:\Users\Acer\Desktop\Gamemon\MyMonoGameGame\bin\Debug\net9.0\Content\stationPlate.xnb
+C:\Users\Acer\Desktop\Gamemon\MyMonoGameGame\bin\Debug\net9.0\Content\stationStolb.xnb
+C:\Users\Acer\Desktop\Gamemon\MyMonoGameGame\bin\Debug\net9.0\Content\BackgroundStation.xnb
