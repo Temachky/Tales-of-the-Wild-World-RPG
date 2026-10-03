@@ -11,6 +11,7 @@ namespace MyMonoGameGame
     public class Scene : GameScreen
     {
         // сюда спрайты   
+        Sprite AnBackground;
         Sprite Background;
         Sprite stationSlolb;
         Sprite stationPlate;
@@ -38,15 +39,15 @@ namespace MyMonoGameGame
             _spriteBatch = new SpriteBatch(GraphicsDevice);
 
             Background = new Sprite(Content.Load<Texture2D>("BackgroundStation"), new RectangleF(-400,-250,500,250));
-
+            
             boundDown = new Sprite(null, new RectangleF(-400,132,1000,100));
             boundRight = new Sprite(null, new RectangleF(490,-200,100,500));
             boundUp = new Sprite(null, new RectangleF(-400,-200,1000,100));
             boundLeft = new Sprite(null, new RectangleF(-96,-200,100,500));
 
-            stationObjects = new Sprite(Content.Load<Texture2D>("stationObjects"), new RectangleF(0, -105, 500, 250));
-            stationPlate = new Sprite(Content.Load<Texture2D>("stationPlate"), new RectangleF(0, -105, 500, 250));
-            stationSlolb = new Sprite(Content.Load<Texture2D>("stationStolb"), new RectangleF(0, -105, 500, 250));
+            stationObjects = new Sprite(Content.Load<Texture2D>("stationObjects"), new RectangleF(0, -117, 500, 250));
+            stationPlate = new Sprite(Content.Load<Texture2D>("stationPlate"), new RectangleF(0, -117, 500, 250));
+            stationSlolb = new Sprite(Content.Load<Texture2D>("stationStolb"), new RectangleF(0, -117, 500, 250));
         
             player = new Player(new RectangleF(0, 0, 0, 0), game, new RectangleF(0, 0, 10, 20));
            
@@ -95,22 +96,21 @@ namespace MyMonoGameGame
         {
             GraphicsDevice.Clear(Color.Gray);
 
-            //Texture2D pixel = new Texture2D(GraphicsDevice, 1, 1);
-            //pixel.SetData(new[] {Color.White});
+            Texture2D pixel = new Texture2D(GraphicsDevice, 1, 1);
+            pixel.SetData(new[] {Color.White});
 
             _spriteBatch.Begin(transformMatrix: _camera.GetViewMatrix(), samplerState: SamplerState.PointClamp);
             //  отрисовка
             // _spriteBatch.Draw(pixel, (Rectangle)boundDown.pos , Color.White * 0.4f);
             // задний фон
-            var bg = Background.texture;
-            for(int y = -250; y < 500; y += (int)Background.pos.Height)
+            for(int y = -355; y < 645; y += (int)Background.pos.Height)
             {
-                for(int x = -400; y < 600; x += (int)Background.pos.Width)
+                for(int x = -500; x < 1000; x += (int)Background.pos.Width)
                 {
-                    _spriteBatch.Draw(bg, new Rectangle(x,y,500,250), Color.White);
+                    _spriteBatch.Draw(Background.texture, new Rectangle(x,y,500,250), Color.White);
                 }
             }
-
+            
             _spriteBatch.Draw(stationPlate.texture, (Rectangle)stationPlate.pos, Color.White);
             _spriteBatch.Draw(stationObjects.texture, (Rectangle)stationObjects.pos, Color.White);
             _spriteBatch.Draw(stationSlolb.texture, (Rectangle)stationSlolb.pos, Color.White);

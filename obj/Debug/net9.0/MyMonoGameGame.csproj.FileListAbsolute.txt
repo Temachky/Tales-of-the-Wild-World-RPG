@@ -48,3 +48,4 @@ C:\Users\Acer\Desktop\Gamemon\MyMonoGameGame\bin\Debug\net9.0\Content\stationObj
 C:\Users\Acer\Desktop\Gamemon\MyMonoGameGame\bin\Debug\net9.0\Content\stationPlate.xnb
 C:\Users\Acer\Desktop\Gamemon\MyMonoGameGame\bin\Debug\net9.0\Content\stationStolb.xnb
 C:\Users\Acer\Desktop\Gamemon\MyMonoGameGame\bin\Debug\net9.0\Content\BackgroundStation.xnb
+C:\Users\Acer\Desktop\Gamemon\MyMonoGameGame\bin\Debug\net9.0\Content\BackgroundStationAn.xnb
