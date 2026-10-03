@@ -95,33 +95,19 @@ namespace MyMonoGameGame
         {
             GraphicsDevice.Clear(Color.Gray);
 
-            Texture2D pixel = new Texture2D(GraphicsDevice, 1, 1);
-            pixel.SetData(new[] {Color.White});
+            //Texture2D pixel = new Texture2D(GraphicsDevice, 1, 1);
+            //pixel.SetData(new[] {Color.White});
 
             _spriteBatch.Begin(transformMatrix: _camera.GetViewMatrix(), samplerState: SamplerState.PointClamp);
             //  отрисовка
             // _spriteBatch.Draw(pixel, (Rectangle)boundDown.pos , Color.White * 0.4f);
-            // _spriteBatch.Draw(pixel, (Rectangle)boundRight.pos, Color.White * 0.4f);
-            // _spriteBatch.Draw(pixel, (Rectangle)boundLeft.pos, Color.White * 0.4f);
-            // _spriteBatch.Draw(pixel, (Rectangle)boundUp.pos, Color.White * 0.4f);
             // задний фон
-            for(bool IsEnd = false; IsEnd == true;)
+            var bg = Background.texture;
+            for(int y = -250; y < 500; y += (int)Background.pos.Height)
             {
-                int x = -400;
-                int y = -250;
-                
-                for(;;){
-                 _spriteBatch.Draw(Background.texture, new Rectangle(x, y, 500, 250), Color.White);
-                  x += 500;
-
-                 if (x >= 600)
-                  { x = -400;
-                   y += -y;}
-
-                 if (y >= 500)
-                  IsEnd = true;
-                  break;
-
+                for(int x = -400; y < 600; x += (int)Background.pos.Width)
+                {
+                    _spriteBatch.Draw(bg, new Rectangle(x,y,500,250), Color.White);
                 }
             }
 
