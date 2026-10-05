@@ -149,15 +149,38 @@ namespace MyMonoGameGame
          pos.Y += velocity.Y;
         }
         
-        public void UpdateLogic(GameTime gametime)
+        public void UpdateLogic(GameTime gametime, Sprite[] bounds)
         {
               _player.Update(gametime);
             // подгоняем хитбокс по позицию игрока
-              bounds.X = pos.X - 5;
-              bounds.Y = pos.Y + 4;
+              this.bounds.X = pos.X - 5;
+              this.bounds.Y = pos.Y + 4;
+            // collisionss
+              foreach (Sprite sprite in bounds) {
+             RectangleF intersection = RectangleF.Intersect(sprite.pos, this.bounds);
+
+             if (intersection.Width > 0 && intersection.Height > 0) 
+             {
+                 if (intersection.Width < intersection.Height) 
+                 {
+                     if (pos.X < sprite.pos.X)
+                         pos.X -= intersection.Width;
+                     else
+                         pos.X += intersection.Width;
+                 }
+                 else 
+                 {
+                     if (pos.Y < sprite.pos.Y)
+                         pos.Y -= intersection.Height;
+                     else
+                         pos.Y += intersection.Height;
+                 }
+            }
+         }
+
         }
 
-        public void DrawLogic(SpriteBatch _spriteBatch, OrthographicCamera _camera)
+        public void DrawLogic(SpriteBatch _spriteBatch)
         {           
             _spriteBatch.Draw(_player, new Vector2(pos.X, pos.Y), 0f, Vector2.One);
  

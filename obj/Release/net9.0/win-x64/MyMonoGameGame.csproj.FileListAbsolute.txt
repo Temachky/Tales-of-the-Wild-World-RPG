@@ -216,3 +216,5 @@ C:\Users\Acer\Desktop\Gamemon\MyMonoGameGame\obj\Release\net9.0\win-x64\refint\M
 C:\Users\Acer\Desktop\Gamemon\MyMonoGameGame\obj\Release\net9.0\win-x64\MyMonoGameGame.pdb
 C:\Users\Acer\Desktop\Gamemon\MyMonoGameGame\obj\Release\net9.0\win-x64\MyMonoGameGame.genruntimeconfig.cache
 C:\Users\Acer\Desktop\Gamemon\MyMonoGameGame\obj\Release\net9.0\win-x64\ref\MyMonoGameGame.dll
+C:\Users\Acer\Desktop\Gamemon\MyMonoGameGame\bin\Release\net9.0\win-x64\Content\BackgroundStation.xnb
+C:\Users\Acer\Desktop\Gamemon\MyMonoGameGame\bin\Release\net9.0\win-x64\Content\BackgroundStationAn.xnb

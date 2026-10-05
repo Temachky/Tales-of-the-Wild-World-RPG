@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 using MonoGame.Extended;
@@ -11,16 +12,10 @@ namespace MyMonoGameGame
     public class Scene : GameScreen
     {
         // сюда спрайты   
+        Sprite[] bounds = new Sprite[5];
         Sprite AnBackground;
         Sprite Background;
-        Sprite stationSlolb;
-        Sprite stationPlate;
-        Sprite stationObjects;
-        Sprite boundRight;
-        Sprite boundDown;
-        Sprite boundLeft;
-        Sprite boundUp;
-        List<Sprite> walls = new List<Sprite>();     
+        Sprite stationSlolb, stationPlate, stationObjects; 
         Player player;
         SpriteBatch _spriteBatch;
         OrthographicCamera _camera;
@@ -37,13 +32,19 @@ namespace MyMonoGameGame
 
             // подсасывание контента
             _spriteBatch = new SpriteBatch(GraphicsDevice);
-
-            Background = new Sprite(Content.Load<Texture2D>("BackgroundStation"), new RectangleF(-400,-250,500,250));
+             
             
-            boundDown = new Sprite(null, new RectangleF(-400,132,1000,100));
-            boundRight = new Sprite(null, new RectangleF(490,-200,100,500));
-            boundUp = new Sprite(null, new RectangleF(-400,-200,1000,100));
-            boundLeft = new Sprite(null, new RectangleF(-96,-200,100,500));
+            Background = new Sprite(Content.Load<Texture2D>("BackgroundStation"), new RectangleF(-400,-250,500,250));
+            // down
+            bounds[0] = new Sprite(null, new RectangleF(-400,119,1000,100));
+            // right
+            bounds[1] = new Sprite(null, new RectangleF(490,-200,100,500));
+            // up
+            bounds[2] = new Sprite(null, new RectangleF(-400,-200,1000,100));
+            // left 
+            bounds[3] = new Sprite(null, new RectangleF(-96,-200,100,500));
+            //house
+            bounds[4] = new Sprite(null, new RectangleF(133,-75,197,115));
 
             stationObjects = new Sprite(Content.Load<Texture2D>("stationObjects"), new RectangleF(0, -117, 500, 250));
             stationPlate = new Sprite(Content.Load<Texture2D>("stationPlate"), new RectangleF(0, -117, 500, 250));
@@ -53,41 +54,18 @@ namespace MyMonoGameGame
            
             base.LoadContent();
             player.LoadPlayer();
-            walls.Add(boundDown);
-            walls.Add(boundRight);
-            walls.Add(boundLeft);
-            walls.Add(boundUp);
         }
         public override void Update(GameTime gameTime)
         {
             // движение, концентрация камеры на игроке, выход в меню
            player.Move();
-           if(Keyboard.GetState().IsKeyDown(Keys.RightShift))
+           if(Keyboard.GetState().IsKeyDown(Keys.Escape))
                 ScreenManager.CloseScreen();
-            player.UpdateLogic(gameTime);
 
-        // проверка ударяется ли игрок со стеной
-            foreach (Sprite sprite in walls) {
-             RectangleF intersection = RectangleF.Intersect(sprite.pos, player.bounds);
-
-            if (intersection.Width > 0 && intersection.Height > 0) 
-             {
-                 if (intersection.Width < intersection.Height) 
-                 {
-                     if (player.pos.X < sprite.pos.X)
-                         player.pos.X -= intersection.Width;
-                     else
-                         player.pos.X += intersection.Width;
-                 }
-                 else 
-                 {
-                     if (player.pos.Y < sprite.pos.Y)
-                         player.pos.Y -= intersection.Height;
-                     else
-                         player.pos.Y += intersection.Height;
-                 }
-            }
-         }
+           if(Keyboard.GetState().IsKeyDown(Keys.RightShift))
+                ScreenManager.ShowScreen(new Train(game, _camera));
+                    
+            player.UpdateLogic(gameTime, bounds);
 
          _camera.LookAt(new Vector2(player.pos.X, player.pos.Y));
         }
@@ -110,12 +88,14 @@ namespace MyMonoGameGame
                     _spriteBatch.Draw(Background.texture, new Rectangle(x,y,500,250), Color.White);
                 }
             }
-            
+
             _spriteBatch.Draw(stationPlate.texture, (Rectangle)stationPlate.pos, Color.White);
             _spriteBatch.Draw(stationObjects.texture, (Rectangle)stationObjects.pos, Color.White);
             _spriteBatch.Draw(stationSlolb.texture, (Rectangle)stationSlolb.pos, Color.White);
 
-            player.DrawLogic(_spriteBatch, _camera);
+            // _spriteBatch.Draw(pixel, (Rectangle)bounds[4].pos, Color.White * 0.4f);
+
+            player.DrawLogic(_spriteBatch);
             
             _spriteBatch.End();
         }

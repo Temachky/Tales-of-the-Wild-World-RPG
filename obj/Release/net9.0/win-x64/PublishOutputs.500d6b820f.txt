@@ -1,4 +1,6 @@
 C:\Users\Acer\Desktop\Gamemon\MyMonoGameGame\bin\Release\net9.0\win-x64\publish\MyMonoGameGame.exe
+C:\Users\Acer\Desktop\Gamemon\MyMonoGameGame\bin\Release\net9.0\win-x64\publish\Content/BackgroundStation.xnb
+C:\Users\Acer\Desktop\Gamemon\MyMonoGameGame\bin\Release\net9.0\win-x64\publish\Content/BackgroundStationAn.xnb
 C:\Users\Acer\Desktop\Gamemon\MyMonoGameGame\bin\Release\net9.0\win-x64\publish\Content/box.xnb
 C:\Users\Acer\Desktop\Gamemon\MyMonoGameGame\bin\Release\net9.0\win-x64\publish\Content/exit.xnb
 C:\Users\Acer\Desktop\Gamemon\MyMonoGameGame\bin\Release\net9.0\win-x64\publish\Content/logo.xnb
