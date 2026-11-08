@@ -4,17 +4,17 @@
   <Platform>DesktopGL</Platform>
   <Config />
   <SourceFiles>
-    <File>C:/Users/Acer/Desktop/Gamemon/MyMonoGameGame/Content/BackgroundStation.png</File>
-    <File>C:/Users/Acer/Desktop/Gamemon/MyMonoGameGame/Content/BackgroundStationAn.png</File>
-    <File>C:/Users/Acer/Desktop/Gamemon/MyMonoGameGame/Content/box.png</File>
-    <File>C:/Users/Acer/Desktop/Gamemon/MyMonoGameGame/Content/exit.png</File>
-    <File>C:/Users/Acer/Desktop/Gamemon/MyMonoGameGame/Content/logo.png</File>
-    <File>C:/Users/Acer/Desktop/Gamemon/MyMonoGameGame/Content/play.png</File>
-    <File>C:/Users/Acer/Desktop/Gamemon/MyMonoGameGame/Content/PlayerAnimtions-texture.png</File>
-    <File>C:/Users/Acer/Desktop/Gamemon/MyMonoGameGame/Content/PlayerAnimtions.json</File>
-    <File>C:/Users/Acer/Desktop/Gamemon/MyMonoGameGame/Content/stationObjects.png</File>
-    <File>C:/Users/Acer/Desktop/Gamemon/MyMonoGameGame/Content/stationPlate.png</File>
-    <File>C:/Users/Acer/Desktop/Gamemon/MyMonoGameGame/Content/stationStolb.png</File>
+    <File>C:/Users/Acer/Desktop/HyperRog/Content/BackgroundStation.png</File>
+    <File>C:/Users/Acer/Desktop/HyperRog/Content/BackgroundStationAn.png</File>
+    <File>C:/Users/Acer/Desktop/HyperRog/Content/box.png</File>
+    <File>C:/Users/Acer/Desktop/HyperRog/Content/exit.png</File>
+    <File>C:/Users/Acer/Desktop/HyperRog/Content/logo.png</File>
+    <File>C:/Users/Acer/Desktop/HyperRog/Content/play.png</File>
+    <File>C:/Users/Acer/Desktop/HyperRog/Content/PlayerAnimtions-texture.png</File>
+    <File>C:/Users/Acer/Desktop/HyperRog/Content/PlayerAnimtions.json</File>
+    <File>C:/Users/Acer/Desktop/HyperRog/Content/stationObjects.png</File>
+    <File>C:/Users/Acer/Desktop/HyperRog/Content/stationPlate.png</File>
+    <File>C:/Users/Acer/Desktop/HyperRog/Content/stationStolb.png</File>
   </SourceFiles>
   <DestFiles>
     <File xsi:nil="true" />

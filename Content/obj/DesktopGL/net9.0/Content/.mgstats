@@ -1,1 +1,12 @@
 Source File,Dest File,Processor Type,Content Type,Source File Size,Dest File Size,Build Seconds
+"C:/Users/Acer/Desktop/HyperRog/Content/BackgroundStation.png","C:/Users/Acer/Desktop/HyperRog/Content/bin/DesktopGL/Content/BackgroundStation.xnb","TextureProcessor","Texture2DContent",3239,180085,0,5457741
+"C:/Users/Acer/Desktop/HyperRog/Content/BackgroundStationAn.png","C:/Users/Acer/Desktop/HyperRog/Content/bin/DesktopGL/Content/BackgroundStationAn.xnb","TextureProcessor","Texture2DContent",1208,180085,0,0366515
+"C:/Users/Acer/Desktop/HyperRog/Content/box.png","C:/Users/Acer/Desktop/HyperRog/Content/bin/DesktopGL/Content/box.xnb","TextureProcessor","Texture2DContent",3867,7477,0,013983
+"C:/Users/Acer/Desktop/HyperRog/Content/exit.png","C:/Users/Acer/Desktop/HyperRog/Content/bin/DesktopGL/Content/exit.xnb","TextureProcessor","Texture2DContent",1539,20085,0,0140979
+"C:/Users/Acer/Desktop/HyperRog/Content/logo.png","C:/Users/Acer/Desktop/HyperRog/Content/bin/DesktopGL/Content/logo.xnb","TextureProcessor","Texture2DContent",4662,40085,0,0094339
+"C:/Users/Acer/Desktop/HyperRog/Content/play.png","C:/Users/Acer/Desktop/HyperRog/Content/bin/DesktopGL/Content/play.xnb","TextureProcessor","Texture2DContent",1627,20085,0,0080329
+"C:/Users/Acer/Desktop/HyperRog/Content/PlayerAnimtions-texture.png","C:/Users/Acer/Desktop/HyperRog/Content/bin/DesktopGL/Content/PlayerAnimtions-texture.xnb","TextureProcessor","Texture2DContent",4926,186721,0,0315284
+"C:/Users/Acer/Desktop/HyperRog/Content/PlayerAnimtions.json","C:/Users/Acer/Desktop/HyperRog/Content/bin/DesktopGL/Content/PlayerAnimtions.xnb","TexturePackerProcessor","TexturePackerProcessorResult",4172,1338,0,1994704
+"C:/Users/Acer/Desktop/HyperRog/Content/stationObjects.png","C:/Users/Acer/Desktop/HyperRog/Content/bin/DesktopGL/Content/stationObjects.xnb","TextureProcessor","Texture2DContent",6921,180085,0,0376122
+"C:/Users/Acer/Desktop/HyperRog/Content/stationPlate.png","C:/Users/Acer/Desktop/HyperRog/Content/bin/DesktopGL/Content/stationPlate.xnb","TextureProcessor","Texture2DContent",2174,180085,0,0275653
+"C:/Users/Acer/Desktop/HyperRog/Content/stationStolb.png","C:/Users/Acer/Desktop/HyperRog/Content/bin/DesktopGL/Content/stationStolb.xnb","TextureProcessor","Texture2DContent",1862,180085,0,0304983

@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\Acer\\Desktop\\Gamemon\\MyMonoGameGame\\MyMonoGameGame.csproj": {}
+    "C:\\Users\\Acer\\Desktop\\HyperRog\\MyMonoGameGame.csproj": {}
   },
   "projects": {
-    "C:\\Users\\Acer\\Desktop\\Gamemon\\MyMonoGameGame\\MyMonoGameGame.csproj": {
+    "C:\\Users\\Acer\\Desktop\\HyperRog\\MyMonoGameGame.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\Acer\\Desktop\\Gamemon\\MyMonoGameGame\\MyMonoGameGame.csproj",
+        "projectUniqueName": "C:\\Users\\Acer\\Desktop\\HyperRog\\MyMonoGameGame.csproj",
         "projectName": "MyMonoGameGame",
-        "projectPath": "C:\\Users\\Acer\\Desktop\\Gamemon\\MyMonoGameGame\\MyMonoGameGame.csproj",
+        "projectPath": "C:\\Users\\Acer\\Desktop\\HyperRog\\MyMonoGameGame.csproj",
         "packagesPath": "C:\\Users\\Acer\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\Acer\\Desktop\\Gamemon\\MyMonoGameGame\\obj\\",
+        "outputPath": "C:\\Users\\Acer\\Desktop\\HyperRog\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\Acer\\AppData\\Roaming\\NuGet\\NuGet.Config",

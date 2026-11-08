@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <PipelineBuildEvent xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
-  <SourceFile>C:/Users/Acer/Desktop/Gamemon/MyMonoGameGame/Content/exit.png</SourceFile>
-  <SourceTime>2026-08-30T21:30:25.184023+10:00</SourceTime>
-  <DestFile>C:/Users/Acer/Desktop/Gamemon/MyMonoGameGame/Content/bin/DesktopGL/Content/exit.xnb</DestFile>
-  <DestTime>2026-10-05T16:16:37.384197+10:00</DestTime>
+  <SourceFile>C:/Users/Acer/Desktop/HyperRog/Content/exit.png</SourceFile>
+  <SourceTime>2026-10-27T19:13:21.9527893+10:00</SourceTime>
+  <DestFile>C:/Users/Acer/Desktop/HyperRog/Content/bin/DesktopGL/Content/exit.xnb</DestFile>
+  <DestTime>2026-10-27T19:16:13.7793827+10:00</DestTime>
   <Importer>TextureImporter</Importer>
   <ImporterTime>2026-08-15T07:50:10+10:00</ImporterTime>
   <Processor>TextureProcessor</Processor>

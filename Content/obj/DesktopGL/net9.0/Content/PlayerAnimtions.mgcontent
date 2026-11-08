@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <PipelineBuildEvent xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
-  <SourceFile>C:/Users/Acer/Desktop/Gamemon/MyMonoGameGame/Content/PlayerAnimtions.json</SourceFile>
-  <SourceTime>2026-09-18T16:01:25.5800068+10:00</SourceTime>
-  <DestFile>C:/Users/Acer/Desktop/Gamemon/MyMonoGameGame/Content/bin/DesktopGL/Content/PlayerAnimtions.xnb</DestFile>
-  <DestTime>2026-10-05T16:16:37.5479015+10:00</DestTime>
+  <SourceFile>C:/Users/Acer/Desktop/HyperRog/Content/PlayerAnimtions.json</SourceFile>
+  <SourceTime>2026-10-27T19:13:21.9009277+10:00</SourceTime>
+  <DestFile>C:/Users/Acer/Desktop/HyperRog/Content/bin/DesktopGL/Content/PlayerAnimtions.xnb</DestFile>
+  <DestTime>2026-10-27T19:16:14.0502254+10:00</DestTime>
   <Importer>TexturePackerJsonImporter</Importer>
   <ImporterTime>2026-08-18T14:31:02+10:00</ImporterTime>
   <Processor>TexturePackerProcessor</Processor>
@@ -14,7 +14,7 @@
   </Parameters>
   <Dependencies>
     <string>PlayerAnimtions-texture.png</string>
-    <string>C:/Users/Acer/Desktop/Gamemon/MyMonoGameGame/Content/PlayerAnimtions-texture.png</string>
+    <string>C:/Users/Acer/Desktop/HyperRog/Content/PlayerAnimtions-texture.png</string>
   </Dependencies>
   <BuildAsset />
   <BuildOutput />
