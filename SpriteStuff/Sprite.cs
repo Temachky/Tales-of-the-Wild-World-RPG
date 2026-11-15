@@ -1,7 +1,7 @@
 using Microsoft.Xna.Framework.Graphics;
 using MonoGame.Extended;
 
-namespace MyMonoGameGame
+namespace Rog
 {
 
     // любой спрайт в игре наследуем от этого

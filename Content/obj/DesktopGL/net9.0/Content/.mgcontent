@@ -4,27 +4,11 @@
   <Platform>DesktopGL</Platform>
   <Config />
   <SourceFiles>
-    <File>C:/Users/Acer/Desktop/HyperRog/Content/BackgroundStation.png</File>
-    <File>C:/Users/Acer/Desktop/HyperRog/Content/BackgroundStationAn.png</File>
     <File>C:/Users/Acer/Desktop/HyperRog/Content/box.png</File>
-    <File>C:/Users/Acer/Desktop/HyperRog/Content/exit.png</File>
-    <File>C:/Users/Acer/Desktop/HyperRog/Content/logo.png</File>
-    <File>C:/Users/Acer/Desktop/HyperRog/Content/play.png</File>
-    <File>C:/Users/Acer/Desktop/HyperRog/Content/PlayerAnimtions-texture.png</File>
-    <File>C:/Users/Acer/Desktop/HyperRog/Content/PlayerAnimtions.json</File>
-    <File>C:/Users/Acer/Desktop/HyperRog/Content/stationObjects.png</File>
-    <File>C:/Users/Acer/Desktop/HyperRog/Content/stationPlate.png</File>
-    <File>C:/Users/Acer/Desktop/HyperRog/Content/stationStolb.png</File>
+    <File>C:/Users/Acer/Desktop/HyperRog/Content/floor.png</File>
+    <File>C:/Users/Acer/Desktop/HyperRog/Content/stone.png</File>
   </SourceFiles>
   <DestFiles>
-    <File xsi:nil="true" />
-    <File xsi:nil="true" />
-    <File xsi:nil="true" />
-    <File xsi:nil="true" />
-    <File xsi:nil="true" />
-    <File xsi:nil="true" />
-    <File xsi:nil="true" />
-    <File xsi:nil="true" />
     <File xsi:nil="true" />
     <File xsi:nil="true" />
     <File xsi:nil="true" />

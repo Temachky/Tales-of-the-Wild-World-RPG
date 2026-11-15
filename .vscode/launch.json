@@ -5,10 +5,10 @@
     "version": "0.2.0",
     "configurations": [
       {
-        "name": "C#: MyMonoGameGame Debug",
+        "name": "C#: Rog Debug",
         "type": "dotnet",
         "request": "launch",
-        "projectPath": "${workspaceFolder}/MyMonoGameGame.csproj"
+        "projectPath": "${workspaceFolder}/Rog.csproj"
       }
     ],
   }

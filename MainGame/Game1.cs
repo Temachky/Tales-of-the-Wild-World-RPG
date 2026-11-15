@@ -4,7 +4,7 @@ using MonoGame.Extended;
 using MonoGame.Extended.Screens;
 using MonoGame.Extended.ViewportAdapters;
 
-namespace MyMonoGameGame;
+namespace Rog;
 
 public class Game1 : Game
 {
@@ -43,13 +43,13 @@ public class Game1 : Game
     {
         // высвечиваем меню
         base.Initialize();
-        _screenManager.ShowScreen(new StartMenu(this, _camera, _viewPortadapter));
+        _screenManager.ShowScreen(new Arena(this, Content));
     }
 
     protected override void LoadContent()
     {
         _spriteBatch = new SpriteBatch(GraphicsDevice);
-  
+        
     }
 
     protected override void Update(GameTime gameTime)
