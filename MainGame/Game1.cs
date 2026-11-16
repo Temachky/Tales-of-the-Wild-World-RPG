@@ -43,7 +43,7 @@ public class Game1 : Game
     {
         // высвечиваем меню
         base.Initialize();
-        _screenManager.ShowScreen(new Arena(this, Content));
+        _screenManager.ShowScreen(new Arena(this, Content, _spriteBatch));
     }
 
     protected override void LoadContent()
@@ -60,7 +60,7 @@ public class Game1 : Game
 
     protected override void Draw(GameTime gameTime)
     {
-        GraphicsDevice.Clear(Color.Gray);
+        GraphicsDevice.Clear(Color.AliceBlue);
        
     
         _spriteBatch.Begin(transformMatrix: _camera.GetViewMatrix());
