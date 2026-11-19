@@ -4,7 +4,6 @@ using Microsoft.Xna.Framework.Graphics;
 using MonoGame.Extended.Screens;
 using MonoGame.Extended;
 using Microsoft.Xna.Framework.Input;
-using MonoGame.Extended.Collisions;
 
 namespace Rog
 {
@@ -29,9 +28,16 @@ namespace Rog
         }
 
         public override void Update(GameTime gameTime)
-        {
-            if(Keyboard.GetState().IsKeyDown(Keys.Escape))
-               game.Exit();
+        {   KeyboardState KeyState = Keyboard.GetState();
+            if(KeyState.IsKeyDown(Keys.Escape))
+                game.Exit();
+
+            if (KeyState.IsKeyDown(Keys.P))
+            {
+                Map map = new Map();
+                map.GenerateMap();
+            }
+                          
         }
 
         public override void Draw(GameTime gameTime)
