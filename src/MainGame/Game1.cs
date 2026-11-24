@@ -1,5 +1,6 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using Microsoft.Xna.Framework.Input;
 using MonoGame.Extended;
 using MonoGame.Extended.Screens;
 using MonoGame.Extended.ViewportAdapters;
@@ -9,7 +10,6 @@ namespace Rog;
 public class Game1 : Game
 {
     private GraphicsDeviceManager _graphics;
-    private SpriteBatch _spriteBatch;
     private ScalingViewportAdapter _viewPortadapter;
     private int _virtualHeight = 500;
     private int _virtualWidth = 800;
@@ -36,6 +36,10 @@ public class Game1 : Game
         //мэнэджмент сцен
         _screenManager = new ScreenManager();
         Components.Add(_screenManager);
+
+        Global.InitSpriteBatch(GraphicsDevice);
+        Global.InitContent(Content);
+        Global.initCamera(_camera);
         
     }
 
@@ -43,18 +47,16 @@ public class Game1 : Game
     {
         // высвечиваем меню
         base.Initialize();
-        _screenManager.ShowScreen(new Arena(this, Content, _spriteBatch));
+        _screenManager.ShowScreen(new Arena(this));
     }
 
     protected override void LoadContent()
     {
-        _spriteBatch = new SpriteBatch(GraphicsDevice);
         
     }
 
     protected override void Update(GameTime gameTime)
-    {
-       
+    {  
         base.Update(gameTime);
     }
 
@@ -63,10 +65,10 @@ public class Game1 : Game
         GraphicsDevice.Clear(Color.AliceBlue);
        
     
-        _spriteBatch.Begin(transformMatrix: _camera.GetViewMatrix());
+        Global._spriteBatch.Begin(transformMatrix: Global._camera.GetViewMatrix());
         
         
-        _spriteBatch.End();
+        Global._spriteBatch.End();
 
         base.Draw(gameTime);
     }
