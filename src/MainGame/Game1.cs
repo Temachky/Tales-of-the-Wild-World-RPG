@@ -40,6 +40,7 @@ public class Game1 : Game
         Global.InitSpriteBatch(GraphicsDevice);
         Global.InitContent(Content);
         Global.initCamera(_camera);
+        Global.InitStartMapDrawCoor(950, 200);
         
     }
 
