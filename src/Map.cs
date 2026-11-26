@@ -10,12 +10,13 @@ namespace Rog
     {        
         public int[,] map;
         string JsonMap;
-        Sprite tile;
-        int row, column, x, y, HasTile;
+        Tile tileGrass;
+        int row, column, HasTile;
 
         public Map()
         {
-            tile = new Sprite(Global.Content.Load<Texture2D>("grass_tile"), new RectangleF(0,0,150,75));
+            // генерируем карту и определяем какие тайлы будут на карте
+            tileGrass = new Tile(Global.Content.Load<Texture2D>(Global.DigitToNameTile[0]),new Rectangle(0,0,150,75),Global.DigitToNameTile[0], new Rectangle(145, 25, 0, 0));
             map = GenerateMap();
         }
 
@@ -23,12 +24,18 @@ namespace Rog
         {
             map = new int[,]
             {
-                {1,1,1,1,1,1},
-                {1,1,1,1,1,1},
-                {1,1,1,1,1,1},
-                {1,1,1,1,1,1},
-                {1,1,1,1,1,1},
-                {1,1,1,1,1,1}
+                {0,1,1,1,1,0,0,0,0,1,0,0,0,1,0,0,1,0,0,1,1,1},
+                {0,1,0,0,0,0,0,0,1,0,1,0,0,1,0,0,1,0,1,0,0,1},
+                {0,1,0,0,0,0,0,0,1,0,1,0,0,1,0,0,1,0,0,1,1,1},
+                {0,1,0,0,0,0,0,0,1,1,1,0,0,1,1,1,1,0,0,0,1,1},
+                {0,1,0,0,0,0,0,1,0,0,0,1,0,1,0,0,1,0,0,1,0,1},
+                {0,1,1,1,1,0,0,1,0,0,0,1,0,1,0,0,1,0,1,0,0,1},
+                {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0},
+                {0,0,1,1,1,0,1,1,1,0,0,1,1,0,0,0,0,0,0,0,0,0},
+                {0,0,1,0,0,0,1,0,0,0,1,0,0,1,0,0,0,0,0,0,0,0},
+                {0,0,1,0,0,0,1,1,1,0,1,0,1,1,0,0,0,0,0,0,0,0},
+                {0,0,1,0,0,0,1,0,0,0,1,1,0,1,0,0,0,0,0,0,0,0},
+                {0,0,1,0,0,0,1,1,1,0,1,0,0,1,0,0,0,0,0,0,0,0}
             };
             
             JsonMap = JsonConvert.SerializeObject(map);
@@ -51,8 +58,8 @@ namespace Rog
 
         public void DrawMap(int x, int y)
         {
-            this.x = x;
-            this.y = y;
+            tileGrass.pos.X = x;
+            tileGrass.pos.Y = y;
             column = map.GetLength(1) - 1;
             for(; column >= 0; column--)
             {
@@ -61,14 +68,19 @@ namespace Rog
                 {
                     HasTile = map[row, column];
                     if(HasTile == 1)
-                    Global._spriteBatch.Draw(tile.texture, new Rectangle(x, y, (int)tile.pos.Width, (int)tile.pos.Height), Color.White);
+                    Global._spriteBatch.Draw(tileGrass.texture, (Rectangle)tileGrass.pos, Color.White);
 
-                    x += 75;
-                    y += 25;
+                    tileGrass.pos.X += 75;
+                    tileGrass.pos.Y += 25;
                 }
-                x -= map.GetLength(0) * 75 + 75; 
-                y -= (map.GetLength(1) - 1) * 25 ;
+                tileGrass.pos.X -= (map.GetLength(0) + 1) * 75; 
+                tileGrass.pos.Y -= (map.GetLength(0) - 1) * 25 ;
             }
+        }
+
+        public void MapUpdateLogic()
+        {
+            tileGrass.BoundsCoorToTexture();
         }
     }
 }

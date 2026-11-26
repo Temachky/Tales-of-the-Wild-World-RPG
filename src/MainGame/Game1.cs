@@ -41,6 +41,7 @@ public class Game1 : Game
         Global.InitContent(Content);
         Global.initCamera(_camera);
         Global.InitStartMapDrawCoor(950, 200);
+        Global.InitDict();
         
     }
 

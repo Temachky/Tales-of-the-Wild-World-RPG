@@ -57,6 +57,7 @@ namespace Rog
 
             LastWheelValue = Mousest.ScrollWheelValue;
             //конец настройки камеры    
+            map.MapUpdateLogic();
         }
 
         public override void Draw(GameTime gameTime)

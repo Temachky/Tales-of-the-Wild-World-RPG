@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Content;
@@ -13,6 +14,7 @@ namespace Rog
         static public List<Map> maps = new List<Map>();
         static public SpriteBatch _spriteBatch;
         static public ContentManager Content;
+        static public Dictionary<int, string> DigitToNameTile;
         public static void InitSpriteBatch(GraphicsDevice graphicks)
         {
             _spriteBatch = new SpriteBatch(graphicks);
@@ -25,12 +27,19 @@ namespace Rog
         {
             _camera = camera;
             _camera.Zoom = 0.5F;
-            _camera.MinimumZoom = 0.5F;
+            _camera.MinimumZoom = 0.5f;
             _camera.MaximumZoom = 1.5F;
         }
         public static void InitStartMapDrawCoor(int x, int y)
         {
             startMapDrawCoor = new Vector2(x, y);
+        }
+        public static void InitDict()
+        {
+            DigitToNameTile = new Dictionary<int, string>();
+            DigitToNameTile.Add(0, "grass_tile");
+            DigitToNameTile.Add(1, "stone_tile");
+            DigitToNameTile.Add(2, "path_tile");
         }
     }
 }
