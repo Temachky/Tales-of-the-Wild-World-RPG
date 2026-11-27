@@ -26,9 +26,9 @@ namespace Rog
         public static void initCamera(OrthographicCamera camera)
         {
             _camera = camera;
-            _camera.Zoom = 0.5F;
-            _camera.MinimumZoom = 0.5f;
-            _camera.MaximumZoom = 1.5F;
+            _camera.Zoom = 0.25F;
+            _camera.MinimumZoom = 0.1f;
+            _camera.MaximumZoom = 10F;
         }
         public static void InitStartMapDrawCoor(int x, int y)
         {

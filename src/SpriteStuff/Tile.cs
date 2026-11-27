@@ -1,5 +1,7 @@
 using System.Net.Mime;
+using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using Microsoft.Xna.Framework.Input;
 using MonoGame.Extended;
 
 namespace Rog
@@ -16,8 +18,8 @@ namespace Rog
 
         public void BoundsCoorToTexture()
         {
-            bounds.X = pos.X;
-            bounds.Y = pos.Y;
+            bounds.X = pos.X + 15;
+            bounds.Y = pos.Y + 25;
         }
     }
 }

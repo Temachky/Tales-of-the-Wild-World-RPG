@@ -1,6 +1,8 @@
 using System.IO;
+using System.Threading;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using Microsoft.Xna.Framework.Input;
 using MonoGame.Extended;
 using Newtonsoft.Json;
 
@@ -9,15 +11,17 @@ namespace Rog
     public class Map
     {        
         public int[,] map;
+        public Tile[,] tiles;
         string JsonMap;
-        Tile tileGrass;
-        int row, column, HasTile;
+        public Tile tileGrass;
+        int row, column, x, y, HasTile;
 
         public Map()
         {
             // генерируем карту и определяем какие тайлы будут на карте
-            tileGrass = new Tile(Global.Content.Load<Texture2D>(Global.DigitToNameTile[0]),new Rectangle(0,0,150,75),Global.DigitToNameTile[0], new Rectangle(145, 25, 0, 0));
+            tileGrass = new Tile(Global.Content.Load<Texture2D>(Global.DigitToNameTile[0]),new Rectangle(0,0,150,75),Global.DigitToNameTile[0], new Rectangle(120, 25, 120, 25));
             map = GenerateMap();
+            tiles = new Tile[map.GetLength(0), map.GetLength(1)];
         }
 
         public int[,] GenerateMap()
@@ -54,12 +58,19 @@ namespace Rog
                 JsonMap = reader.ReadLine();
                 map = JsonConvert.DeserializeObject<int[,]>(JsonMap);  
             }
+            for(int i = 0; i < map.GetLength(0); i++)
+            {
+                for(int j = 0; j < map.GetLength(1); j++)
+                {
+                    tiles[i, j] = new Tile(Global.Content.Load<Texture2D>(Global.DigitToNameTile[0]),new Rectangle(0,0,150,75),Global.DigitToNameTile[0], new Rectangle(0, 0, 120, 25));
+                }
+            }
         }
 
         public void DrawMap(int x, int y)
         {
-            tileGrass.pos.X = x;
-            tileGrass.pos.Y = y;
+            this.x = x;
+            this.y = y;
             column = map.GetLength(1) - 1;
             for(; column >= 0; column--)
             {
@@ -67,14 +78,19 @@ namespace Rog
                 for(; row < map.GetLength(0); row++)
                 {
                     HasTile = map[row, column];
-                    if(HasTile == 1)
-                    Global._spriteBatch.Draw(tileGrass.texture, (Rectangle)tileGrass.pos, Color.White);
+                    if(HasTile == 1){
+                    tiles[row, column].pos.X = this.x;
+                    tiles[row, column].pos.Y = this.y;
+                    Global._spriteBatch.Draw(tiles[row,column].texture, (Rectangle) tiles[row,column].pos, Color.White); 
+                    tiles[row, column].BoundsCoorToTexture();
+                    Global._spriteBatch.FillRectangle(tiles[row, column].bounds, Color.Red * 0.5f);
+                    }
 
-                    tileGrass.pos.X += 75;
-                    tileGrass.pos.Y += 25;
+                    this.x += 75;
+                    this.y += 25;
                 }
-                tileGrass.pos.X -= (map.GetLength(0) + 1) * 75; 
-                tileGrass.pos.Y -= (map.GetLength(0) - 1) * 25 ;
+                this.x -= (map.GetLength(0) + 1) * 75; 
+                this.y -= (map.GetLength(0) - 1) * 25 ;
             }
         }
 
