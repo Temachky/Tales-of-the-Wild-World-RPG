@@ -1,3 +1,4 @@
+using System;
 using System.IO;
 using System.Threading;
 using Microsoft.Xna.Framework;
@@ -13,13 +14,11 @@ namespace Rog
         public int[,] map;
         public Tile[,] tiles;
         string JsonMap;
-        public Tile tileGrass;
-        int row, column, x, y, HasTile;
+        int row, column, x, y;
 
         public Map()
         {
             // генерируем карту и определяем какие тайлы будут на карте
-            tileGrass = new Tile(Global.Content.Load<Texture2D>(Global.DigitToNameTile[0]),new Rectangle(0,0,150,75),Global.DigitToNameTile[0], new Rectangle(120, 25, 120, 25));
             map = GenerateMap();
             tiles = new Tile[map.GetLength(0), map.GetLength(1)];
         }
@@ -67,23 +66,21 @@ namespace Rog
             }
         }
 
-        public void DrawMap(int x, int y)
+        public void MapUpdateLogic(int x, int y, Vector2 vector)
         {
             this.x = x;
             this.y = y;
-            column = map.GetLength(1) - 1;
-            for(; column >= 0; column--)
+            
+            for(column = map.GetLength(1) - 1; column >= 0; column--)
             {
-                row = 0;
-                for(; row < map.GetLength(0); row++)
+                for(row = 0; row < map.GetLength(0); row++)
                 {
-                    HasTile = map[row, column];
-                    if(HasTile == 1){
+                    if(map[row, column] == 1)
+                    {
                     tiles[row, column].pos.X = this.x;
                     tiles[row, column].pos.Y = this.y;
-                    Global._spriteBatch.Draw(tiles[row,column].texture, (Rectangle) tiles[row,column].pos, Color.White); 
                     tiles[row, column].BoundsCoorToTexture();
-                    Global._spriteBatch.FillRectangle(tiles[row, column].bounds, Color.Red * 0.5f);
+                    tiles[row, column].AnimateTileOnCLick(vector);
                     }
 
                     this.x += 75;
@@ -94,9 +91,20 @@ namespace Rog
             }
         }
 
-        public void MapUpdateLogic()
+        public void DrawMap()
         {
-            tileGrass.BoundsCoorToTexture();
+            for(column = map.GetLength(1) - 1; column >= 0; column--)
+            {
+                for(row = 0; row < map.GetLength(0); row++)
+                {
+                    if(map[row, column] == 1)
+                    {
+                    Rectangle rec = (Rectangle) tiles[row, column].pos;
+                    rec.Y -= (int) MathF.Round(tiles[row, column].AnimationOffset);
+                    Global._spriteBatch.Draw(tiles[row,column].texture, rec, Color.White);
+                    }
+                }
+            }
         }
     }
 }
