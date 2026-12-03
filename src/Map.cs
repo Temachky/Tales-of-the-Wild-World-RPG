@@ -1,10 +1,7 @@
 using System;
 using System.IO;
-using System.Threading;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using Microsoft.Xna.Framework.Input;
-using MonoGame.Extended;
 using Newtonsoft.Json;
 
 namespace Rog
@@ -25,7 +22,7 @@ namespace Rog
 
         public int[,] GenerateMap()
         {
-            map = new int[,]
+            map =  new int[,]
             {
                 {0,1,1,1,1,0,0,0,0,1,0,0,0,1,0,0,1,0,0,1,1,1},
                 {0,1,0,0,0,0,0,0,1,0,1,0,0,1,0,0,1,0,1,0,0,1},
@@ -40,7 +37,6 @@ namespace Rog
                 {0,0,1,0,0,0,1,0,0,0,1,1,0,1,0,0,0,0,0,0,0,0},
                 {0,0,1,0,0,0,1,1,1,0,1,0,0,1,0,0,0,0,0,0,0,0}
             };
-            
             JsonMap = JsonConvert.SerializeObject(map);
 
             using (StreamWriter writer = new StreamWriter("Map.json", false))
@@ -107,4 +103,4 @@ namespace Rog
             }
         }
     }
-}
+}           

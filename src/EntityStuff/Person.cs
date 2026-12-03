@@ -7,7 +7,7 @@ namespace Rog
     public abstract class Person
     {
         protected int Hp, Defense, Attack;
-        protected bool Team;
+        public bool Team;
         protected string Name;
         protected Class PersonClass;
         protected Item[] items;
