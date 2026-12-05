@@ -12,6 +12,7 @@ namespace Rog
         public RectangleF bounds;
         public float AnimationOffset;
         public float target;
+        public Vector2 MapPos;
         public Tile(Texture2D tex, RectangleF pos, string tileType, RectangleF bounds) : base(tex, pos)
         {
             this.tileType = tileType;
@@ -28,6 +29,10 @@ namespace Rog
         {   
             target = bounds.Contains(vector) ? 10 : 0;
             AnimationOffset = MathHelper.Lerp(AnimationOffset, target, 0.15f);
+        }
+        public Vector2 GetCoordinates(Vector2 vector)
+        {
+            return bounds.Contains(vector) ? new Vector2(pos.X, pos.Y) : vector;
         }
     }
 }

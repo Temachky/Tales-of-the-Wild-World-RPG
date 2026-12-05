@@ -10,49 +10,19 @@ namespace Rog
     {        
         public int[,] map;
         public Tile[,] tiles;
-        string JsonMap;
+
         int row, column, x, y;
 
         public Map()
         {
+            MapManager.GenerateAndWriteMap();
             // генерируем карту и определяем какие тайлы будут на карте
-            map = GenerateMap();
-            tiles = new Tile[map.GetLength(0), map.GetLength(1)];
+            map = MapManager.ReadMap();
+            tiles = WriteTilesArray();
         }
-
-        public int[,] GenerateMap()
+        public Tile[,] WriteTilesArray()
         {
-            map =  new int[,]
-            {
-                {0,1,1,1,1,0,0,0,0,1,0,0,0,1,0,0,1,0,0,1,1,1},
-                {0,1,0,0,0,0,0,0,1,0,1,0,0,1,0,0,1,0,1,0,0,1},
-                {0,1,0,0,0,0,0,0,1,0,1,0,0,1,0,0,1,0,0,1,1,1},
-                {0,1,0,0,0,0,0,0,1,1,1,0,0,1,1,1,1,0,0,0,1,1},
-                {0,1,0,0,0,0,0,1,0,0,0,1,0,1,0,0,1,0,0,1,0,1},
-                {0,1,1,1,1,0,0,1,0,0,0,1,0,1,0,0,1,0,1,0,0,1},
-                {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0},
-                {0,0,1,1,1,0,1,1,1,0,0,1,1,0,0,0,0,0,0,0,0,0},
-                {0,0,1,0,0,0,1,0,0,0,1,0,0,1,0,0,0,0,0,0,0,0},
-                {0,0,1,0,0,0,1,1,1,0,1,0,1,1,0,0,0,0,0,0,0,0},
-                {0,0,1,0,0,0,1,0,0,0,1,1,0,1,0,0,0,0,0,0,0,0},
-                {0,0,1,0,0,0,1,1,1,0,1,0,0,1,0,0,0,0,0,0,0,0}
-            };
-            JsonMap = JsonConvert.SerializeObject(map);
-
-            using (StreamWriter writer = new StreamWriter("Map.json", false))
-            {
-                writer.Write(JsonMap);
-            }
-            return map;
-        }
-
-        public void ReadMap()
-        {
-            using (StreamReader reader = new StreamReader("Map.json"))
-            {
-                JsonMap = reader.ReadLine();
-                map = JsonConvert.DeserializeObject<int[,]>(JsonMap);  
-            }
+            Tile[,] tiles = new Tile[map.GetLength(0), map.GetLength(1)];
             for(int i = 0; i < map.GetLength(0); i++)
             {
                 for(int j = 0; j < map.GetLength(1); j++)
@@ -60,6 +30,7 @@ namespace Rog
                     tiles[i, j] = new Tile(Global.Content.Load<Texture2D>(Global.DigitToNameTile[0]),new Rectangle(0,0,150,75),Global.DigitToNameTile[0], new Rectangle(0, 0, 120, 25));
                 }
             }
+            return tiles;
         }
 
         public void MapUpdateLogic(int x, int y, Vector2 vector)

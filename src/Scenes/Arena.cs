@@ -21,8 +21,7 @@ namespace Rog
         }
 
         public override void LoadContent()
-        {
-            map.ReadMap(); 
+        { 
             base.LoadContent();
         }
 

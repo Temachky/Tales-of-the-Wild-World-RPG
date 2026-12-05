@@ -16,5 +16,17 @@ namespace Rog
                     enemies.Add(entity);
             }
         }
+
+        public void Turns()
+        {
+            foreach(Player player in players)
+            {
+                player.MyTurn = true;
+                while(player.MyTurn)
+                {
+                    player.InMyTurn();
+                }
+            }
+        }
     }
 }
