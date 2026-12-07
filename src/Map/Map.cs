@@ -27,7 +27,7 @@ namespace Rog
             {
                 for(int j = 0; j < map.GetLength(1); j++)
                 {
-                    tiles[i, j] = new Tile(Global.Content.Load<Texture2D>(Global.DigitToNameTile[0]),new Rectangle(0,0,150,75),Global.DigitToNameTile[0], new Rectangle(0, 0, 120, 25));
+                    tiles[i, j] = new Tile(Global.Content.Load<Texture2D>(Global.DigitToNameTile[0]),new Rectangle(0,0,150,75),Global.DigitToNameTile[0], new Rectangle(0, 0, 120, 25), new Vector2(i, j));
                 }
             }
             return tiles;
