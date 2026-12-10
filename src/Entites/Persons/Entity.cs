@@ -4,11 +4,11 @@ namespace Rog
 {
     public class Entity
     {
-        protected EntitySprite sprite;
-        protected Health health;
-        protected Bounds bounds;
-        protected Inventory inventory;
-        protected String Name;
+        public EntitySprite sprite;
+        public Health health;
+        public Bounds bounds;
+        public Inventory inventory;
+        public String Name;
 
         public Entity(EntitySprite sprite, Health health, Bounds bounds, Inventory inventory, String Name)
         {

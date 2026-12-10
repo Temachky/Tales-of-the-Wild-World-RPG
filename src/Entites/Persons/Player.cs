@@ -6,10 +6,11 @@ namespace Rog
 {
     public class Player : Entity, IMovable
     {
-        int Strong, Dexterity, Endurance;
+        int Strenght, Dexterity, Endurance, ActionPoints;
+
         public Player(EntitySprite sprite, Health health, Bounds bounds, Inventory inventory, String Name) : base(sprite, health, bounds, inventory, Name)
         {
-            Strong = 0;
+            Strenght = 0;
             Dexterity = 0;
             Endurance = 0;
         }
@@ -29,5 +30,6 @@ namespace Rog
         {
             
         }
+        public void Attack(Entity entity) => entity.health.TakeDamage(Strenght);
     }
 }

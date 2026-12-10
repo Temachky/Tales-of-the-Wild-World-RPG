@@ -6,11 +6,11 @@ namespace Rog
 {
     public class EntitySprite : Sprite
     {
-        Vector2 TilePos;
+        // отвечает за спрайт, ео позицию (координаты и колонка с рядом)
+        public Vector2 TilePos;
         public EntitySprite(Texture2D texture, RectangleF position, Vector2 TilePos) : base(texture, position)
         {
             this.TilePos = TilePos;
         }
-        
     }
 }

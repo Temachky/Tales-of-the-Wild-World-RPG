@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.IO;
 using Newtonsoft.Json;
 
@@ -38,6 +39,16 @@ namespace Rog
                 map = JsonConvert.DeserializeObject<int[,]>(JsonMap);  
             }
             return map;
+        }
+
+        public static List<Entity> RegistryEntitiesInGame(params Entity[] entities)
+        {
+            List<Entity> entitie = new List<Entity>();
+            foreach(Entity entity in entities)
+            {
+                entitie.Add(entity);
+            }
+            return entitie;
         }
     }
 }
