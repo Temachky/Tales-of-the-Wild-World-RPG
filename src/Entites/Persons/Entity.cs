@@ -1,4 +1,5 @@
 using System;
+using Microsoft.Xna.Framework;
 
 namespace Rog
 {
@@ -17,6 +18,10 @@ namespace Rog
             this.bounds = bounds;
             this.inventory = inventory;
             this.Name = Name;
+        }
+        public void DrawEntity()
+        {
+            Global._spriteBatch.Draw(sprite.texture, (Rectangle) sprite.pos, Color.White);
         }
     }
 }

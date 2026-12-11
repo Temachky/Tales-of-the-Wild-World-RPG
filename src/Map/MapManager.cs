@@ -4,9 +4,9 @@ using Newtonsoft.Json;
 
 namespace Rog
 {
-    public static class MapManager
+    public class MapManager
     {
-        public static void GenerateAndWriteMap()
+        public void GenerateAndWriteMap()
         {
             int[,] map =  new int[,]
             {
@@ -30,7 +30,7 @@ namespace Rog
                 writer.Write(JsonMap);
             }
         }
-        public static int[,] ReadMap()
+        public int[,] ReadMap()
         {
             int[,] map;
             using (StreamReader reader = new StreamReader("Map.json"))
@@ -41,7 +41,7 @@ namespace Rog
             return map;
         }
 
-        public static List<Entity> RegistryEntitiesInGame(params Entity[] entities)
+        public List<Entity> RegistryEntitiesInGame(params Entity[] entities)
         {
             List<Entity> entitie = new List<Entity>();
             foreach(Entity entity in entities)

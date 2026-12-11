@@ -59,7 +59,7 @@ namespace Rog
         {
             Global._spriteBatch.Begin(samplerState: SamplerState.PointClamp, transformMatrix: Global._camera.GetViewMatrix());
 
-            map.DrawMap();
+            map.AllDrawLogic();
 
             Global._spriteBatch.End();
         }

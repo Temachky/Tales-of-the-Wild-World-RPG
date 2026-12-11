@@ -1,11 +1,14 @@
 using System;
+using System.Collections.Generic;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using MonoGame.Extended;
 
 namespace Rog
 {
     public class Map
     {        
+        public List<Entity> entities;
         public int[,] map;
         public Tile[,] tiles;
 
@@ -13,11 +16,14 @@ namespace Rog
 
         public Map()
         {
-            MapManager.GenerateAndWriteMap();
             // генерируем карту и определяем какие тайлы будут на карте
-            map = MapManager.ReadMap();
+            MapManager manager = new MapManager();
+            manager.GenerateAndWriteMap();
+            entities = manager.RegistryEntitiesInGame(new Player(new EntitySprite(Global.Content.Load<Texture2D>("box"), new RectangleF(0, 0, 100, 100), new Vector2(0, 0)), new Health(10), new Bounds(100, 100), new Inventory(new Item[5]), "Grisha"));
+            map = manager.ReadMap();
             tiles = WriteTilesArray();
         }
+
         public Tile[,] WriteTilesArray()
         {
             Tile[,] tiles = new Tile[map.GetLength(0), map.GetLength(1)];
@@ -69,6 +75,15 @@ namespace Rog
                     Global._spriteBatch.Draw(tiles[row,column].texture, rec, Color.White);
                     }
                 }
+            }
+        }
+
+        public void AllDrawLogic()
+        {
+            DrawMap();
+            foreach(Entity entity in entities)
+            {
+                entity.DrawEntity();
             }
         }
     }
