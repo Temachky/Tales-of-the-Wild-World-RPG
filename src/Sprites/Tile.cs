@@ -1,7 +1,5 @@
-using System.Net.Mime;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using Microsoft.Xna.Framework.Input;
 using MonoGame.Extended;
 
 namespace Rog
@@ -27,7 +25,7 @@ namespace Rog
             bounds.Y = pos.Y + 25;
         }
         public void AnimateTileOnCLick(Vector2 vector)
-        {   
+        {
             target = bounds.Contains(vector) ? 10 : 0;
             AnimationOffset = MathHelper.Lerp(AnimationOffset, target, 0.15f);
         }

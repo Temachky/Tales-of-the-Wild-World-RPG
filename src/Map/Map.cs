@@ -19,9 +19,9 @@ namespace Rog
             // генерируем карту и определяем какие тайлы будут на карте
             MapManager manager = new MapManager();
             manager.GenerateAndWriteMap();
-            entities = manager.RegistryEntitiesInGame(new Player(new EntitySprite(Global.Content.Load<Texture2D>("box"), new RectangleF(0, 0, 100, 100), new Vector2(0, 0)), new Health(10), new Bounds(100, 100), new Inventory(new Item[5]), "Grisha"));
             map = manager.ReadMap();
             tiles = WriteTilesArray();
+            entities = manager.RegistryEntitiesInGame(manager.InitializePlayer("Grisha"));
         }
 
         public Tile[,] WriteTilesArray()
@@ -59,6 +59,11 @@ namespace Rog
                 }
                 this.x -= (map.GetLength(0) + 1) * 75; 
                 this.y -= (map.GetLength(0) - 1) * 25 ;
+            }
+
+            foreach(Player player in entities)
+            {
+                player.AlwaysUpdate(tiles);
             }
         }
 

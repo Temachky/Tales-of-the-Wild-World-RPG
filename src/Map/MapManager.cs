@@ -1,5 +1,8 @@
 using System.Collections.Generic;
 using System.IO;
+using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
+using MonoGame.Extended;
 using Newtonsoft.Json;
 
 namespace Rog
@@ -49,6 +52,16 @@ namespace Rog
                 entitie.Add(entity);
             }
             return entitie;
+        }
+
+        public Player InitializePlayer(string name)
+        {
+            return new Player(new EntitySprite(Global.Content.Load<Texture2D>("box"), new RectangleF(0, 0, 100, 100), new Vector2(0, 0)), new Health(10), new Bounds(100, 100), new Inventory(new Item[5]), name);
+        }
+
+        public Enemy InivializeEnemy(string name)
+        {
+            return new Enemy(new EntitySprite(Global.Content.Load<Texture2D>("box"), new RectangleF(50, 50, 100, 100), new Vector2(0, 0)), new Health(10), new Bounds(100, 100), new Inventory(new Item[5]), name);
         }
     }
 }

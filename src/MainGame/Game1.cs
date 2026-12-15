@@ -1,6 +1,5 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using Microsoft.Xna.Framework.Input;
 using MonoGame.Extended;
 using MonoGame.Extended.Screens;
 using MonoGame.Extended.ViewportAdapters;
@@ -59,6 +58,7 @@ public class Game1 : Game
 
     protected override void Update(GameTime gameTime)
     {  
+        GMouse.UpdateMouseState();
         base.Update(gameTime);
     }
 

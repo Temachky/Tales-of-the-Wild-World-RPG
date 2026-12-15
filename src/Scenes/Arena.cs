@@ -31,7 +31,7 @@ namespace Rog
                 game.Exit();
 
             // метод концентрации камеры на мыши и зум
-            if(state.LeftButton == ButtonState.Pressed)
+            if(state.RightButton == ButtonState.Pressed)
             {   Vector2 MouseLastPos = Global._camera.Center; 
                 Vector2 MousePos = new Vector2(state.X, state.Y);
 

@@ -1,12 +1,13 @@
 using System;
 using Microsoft.Xna.Framework;
-using MonoGame.Extended;
 
 namespace Rog
 {
     public class Player : Entity, IMovable
     {
         int Strenght, Dexterity, Endurance, ActionPoints;
+        bool IsMoving = false;
+        Vector2 targetPos = Vector2.Zero;
 
         public Player(EntitySprite sprite, Health health, Bounds bounds, Inventory inventory, String Name) : base(sprite, health, bounds, inventory, Name)
         {
@@ -15,14 +16,41 @@ namespace Rog
             Endurance = 0;
         }
 
-        public void Move(RectangleF pos)
+        public void Move(Tile[,] tiles)
         {
-            sprite.pos.X = MathHelper.Lerp(sprite.pos.X, pos.X, 0.5f);
-            sprite.pos.Y = MathHelper.Lerp(sprite.pos.Y, pos.Y, 0.5f);
+            Vector2 currentPos = new Vector2(sprite.pos.X, sprite.pos.Y);
+
+            if(GMouse.IsLeftClick()) 
+            {
+                foreach(Tile tile in tiles)
+                {
+                if(tile.bounds.Contains(Global._camera.ScreenToWorld(GMouse.state.Position.ToVector2())))
+                    {
+                        targetPos = new Vector2(tile.pos.X + 25, tile.pos.Y - 75);
+                        IsMoving = true;
+                    }
+                }
+            }
+
+            if(IsMoving)
+            {
+                currentPos = Vector2.Lerp(currentPos, targetPos, 0.1f);
+
+                sprite.pos.X = currentPos.X;
+                sprite.pos.Y = currentPos.Y;
+
+                if(Vector2.Distance(currentPos, targetPos) < 1f)
+                {
+                    sprite.pos.X = targetPos.X;
+                    sprite.pos.Y = targetPos.Y;
+                    IsMoving = false;
+                }            
+            }
         }       
 
-        public void AlwaysUpdate()
+        public void AlwaysUpdate(Tile[,] tiles)
         {
+            Move(tiles);
             bounds.BoundsToTexturePos(sprite.pos.X, sprite.pos.Y);
         }
 
@@ -30,6 +58,7 @@ namespace Rog
         {
             
         }
+
         public void Attack(Entity entity) => entity.health.TakeDamage(Strenght);
     }
 }

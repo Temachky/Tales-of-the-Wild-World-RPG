@@ -19,7 +19,8 @@ namespace Rog
             this.inventory = inventory;
             this.Name = Name;
         }
-        public void DrawEntity()
+
+        public virtual void DrawEntity()
         {
             Global._spriteBatch.Draw(sprite.texture, (Rectangle) sprite.pos, Color.White);
         }
