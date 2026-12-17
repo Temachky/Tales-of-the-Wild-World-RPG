@@ -10,6 +10,7 @@ namespace Rog
         public Bounds bounds;
         public Inventory inventory;
         public String Name;
+        public bool Team;
 
         public Entity(EntitySprite sprite, Health health, Bounds bounds, Inventory inventory, String Name)
         {

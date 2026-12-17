@@ -8,12 +8,15 @@ namespace Rog
         int Strenght, Dexterity, Endurance, ActionPoints;
         bool IsMoving = false;
         Vector2 targetPos = Vector2.Zero;
+        public bool TurnWasMade;
 
         public Player(EntitySprite sprite, Health health, Bounds bounds, Inventory inventory, String Name) : base(sprite, health, bounds, inventory, Name)
         {
             Strenght = 0;
             Dexterity = 0;
             Endurance = 0;
+            Team = true;
+            TurnWasMade = false;
         }
 
         public void Move(Tile[,] tiles)
