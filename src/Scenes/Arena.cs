@@ -67,7 +67,7 @@ namespace Rog
 
             Global._spriteBatch.Begin(samplerState: SamplerState.PointClamp);
 
-            Global._spriteBatch.DrawString(Global.font, "Yarik rot zakroi, yarik rot otkroi, rot artemu tolstomu", new Vector2(10,10), Color.Red);
+            Global._spriteBatch.DrawString(Global.font, $"coordinates: {map.player.sprite.pos.X}, {map.player.sprite.pos.Y}", new Vector2(10, 10), Color.Red);
 
             Global._spriteBatch.End();
         }

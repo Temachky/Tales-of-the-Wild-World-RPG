@@ -17,6 +17,7 @@ namespace Rog
             Endurance = 0;
             Team = true;
             TurnWasMade = false;
+            inventory.RegistryItems(new WoodenSword());
         }
 
         public void Move(Tile[,] tiles)
@@ -53,6 +54,10 @@ namespace Rog
 
         public void AlwaysUpdate(Tile[,] tiles)
         {
+            foreach(Item item in inventory.items)
+            {
+                (item as Weapon)?.ItemUpdateLogic(sprite.pos.X, sprite.pos.Y);    
+            }
             Move(tiles);
             bounds.BoundsToTexturePos(sprite.pos.X, sprite.pos.Y);
         }

@@ -11,7 +11,7 @@ namespace Rog
         {
             RegistryItems(items);
         }
-        public void RegistryItems(Item[] items)
+        public void RegistryItems(params Item[] items)
         {
             for (int i = 0; i < items.Length; i++)
             {

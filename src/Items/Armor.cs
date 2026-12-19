@@ -1,6 +1,6 @@
 namespace Rog
 {
-    public class Armor
+    public class Armor : Item
     {
         int Defense;
         Sprite texture;

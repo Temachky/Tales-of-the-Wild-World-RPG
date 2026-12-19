@@ -25,5 +25,13 @@ namespace Rog
         {
             Global._spriteBatch.Draw(sprite.texture, (Rectangle)sprite.pos, Color.White);
         }
+        
+        public virtual void DrawInventory()
+        {
+            foreach(Item item in inventory.items)
+            {
+                (item as Weapon)?.DrawWeapon();
+            }
+        }
     }
 }

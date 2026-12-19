@@ -11,6 +11,7 @@ namespace Rog
         public List<Entity> entities;
         public int[,] map;
         public Tile[,] tiles;
+        public Player player;
 
         int row, column, x, y;
 
@@ -22,6 +23,7 @@ namespace Rog
             map = manager.ReadMap();
             tiles = WriteTilesArray();
             entities = manager.RegistryEntitiesInGame(manager.InitializePlayer("Grisha"));
+            player = entities[0] as Player;
         }
 
         public Tile[,] WriteTilesArray()
@@ -89,6 +91,7 @@ namespace Rog
             foreach (Entity entity in entities)
             {
                 entity.DrawEntity();
+                entity.DrawInventory();
             }
         }
     }

@@ -15,6 +15,13 @@ namespace Rog
         static public ContentManager Content;
         static public Dictionary<int, string> DigitToNameTile;
         static public SpriteFont font;
+        public enum DamageTypes
+        {
+            MELLE,
+            ARCHER,
+            MUSIC,
+            MAGIC   
+        };
         public static void InitSpriteBatch(GraphicsDevice graphicks)
         {
             _spriteBatch = new SpriteBatch(graphicks);

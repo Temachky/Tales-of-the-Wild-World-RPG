@@ -1,2 +1,3 @@
 Source File,Dest File,Processor Type,Content Type,Source File Size,Dest File Size,Build Seconds
-"C:/Users/Acer/Desktop/HyperRog/Content/Fonts/rpgFont.spritefont","C:/Users/Acer/Desktop/HyperRog/Content/bin/DesktopGL/Fonts/rpgFont.xnb","FontDescriptionProcessor","SpriteFontContent",2068,21529,0,4277327
+"C:/Users/Acer/Desktop/HyperRog/Content/Fonts/rpgFont.spritefont","C:/Users/Acer/Desktop/HyperRog/Content/bin/DesktopGL/Fonts/rpgFont.xnb","FontDescriptionProcessor","SpriteFontContent",2083,37913,1,306763
+"C:/Users/Acer/Desktop/HyperRog/Content/wooden_sword.png","C:/Users/Acer/Desktop/HyperRog/Content/bin/DesktopGL/wooden_sword.xnb","TextureProcessor","Texture2DContent",786,10085,0,0456316
