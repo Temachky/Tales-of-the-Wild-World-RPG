@@ -9,7 +9,7 @@ namespace Rog
             this.Hp = Hp;
         }
         public void TakeDamage(int TakenDamage) => Hp -= TakenDamage;
-        
+
         public void HealHp(int Heal) => Hp += Heal;
     }
 }

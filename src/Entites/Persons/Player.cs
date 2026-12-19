@@ -23,11 +23,11 @@ namespace Rog
         {
             Vector2 currentPos = new Vector2(sprite.pos.X, sprite.pos.Y);
 
-            if(GMouse.IsLeftClick()) 
+            if (GMouse.IsLeftClick())
             {
-                foreach(Tile tile in tiles)
+                foreach (Tile tile in tiles)
                 {
-                if(tile.bounds.Contains(Global._camera.ScreenToWorld(GMouse.state.Position.ToVector2())))
+                    if (tile.bounds.Contains(Global._camera.ScreenToWorld(GMouse.state.Position.ToVector2())))
                     {
                         targetPos = new Vector2(tile.pos.X + 25, tile.pos.Y - 75);
                         IsMoving = true;
@@ -35,21 +35,21 @@ namespace Rog
                 }
             }
 
-            if(IsMoving)
+            if (IsMoving)
             {
                 currentPos = Vector2.Lerp(currentPos, targetPos, 0.1f);
 
                 sprite.pos.X = currentPos.X;
                 sprite.pos.Y = currentPos.Y;
 
-                if(Vector2.Distance(currentPos, targetPos) < 1f)
+                if (Vector2.Distance(currentPos, targetPos) < 1f)
                 {
                     sprite.pos.X = targetPos.X;
                     sprite.pos.Y = targetPos.Y;
                     IsMoving = false;
-                }            
+                }
             }
-        }       
+        }
 
         public void AlwaysUpdate(Tile[,] tiles)
         {
@@ -59,7 +59,7 @@ namespace Rog
 
         public void UpdateInMyTurn()
         {
-            
+
         }
 
         public void Attack(Entity entity) => entity.health.TakeDamage(Strenght);

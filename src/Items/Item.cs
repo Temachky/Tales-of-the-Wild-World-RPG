@@ -1,4 +1,4 @@
 namespace Rog
 {
-    public interface Item{}
+    public interface Item { }
 }

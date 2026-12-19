@@ -19,20 +19,22 @@ namespace Rog
         }
 
         public override void LoadContent()
-        { 
+        {
             base.LoadContent();
         }
 
         public override void Update(GameTime gameTime)
-        {   KeyboardState KeyState = Keyboard.GetState();
+        {
+            KeyboardState KeyState = Keyboard.GetState();
             state = Mouse.GetState();
 
-            if(KeyState.IsKeyDown(Keys.Escape))
+            if (KeyState.IsKeyDown(Keys.Escape))
                 game.Exit();
 
             // метод концентрации камеры на мыши и зум
-            if(state.RightButton == ButtonState.Pressed)
-            {   Vector2 MouseLastPos = Global._camera.Center; 
+            if (state.RightButton == ButtonState.Pressed)
+            {
+                Vector2 MouseLastPos = Global._camera.Center;
                 Vector2 MousePos = new Vector2(state.X, state.Y);
 
                 MouseLastPos.X = MathHelper.Lerp(MouseLastPos.X, MousePos.X, 0.05f);
@@ -43,16 +45,16 @@ namespace Rog
 
             int DeltaWheel = state.ScrollWheelValue - LastWheelValue;
 
-            if(DeltaWheel > 0)
+            if (DeltaWheel > 0)
                 Global._camera.ZoomIn(0.1f);
-            if(DeltaWheel < 0)
+            if (DeltaWheel < 0)
                 Global._camera.ZoomOut(0.1f);
 
             LastWheelValue = state.ScrollWheelValue;
             //конец настройки камеры
 
             map.MapUpdateLogic(950, 200, Global._camera.ScreenToWorld(state.Position.ToVector2()));
-           
+
         }
 
         public override void Draw(GameTime gameTime)
@@ -60,6 +62,12 @@ namespace Rog
             Global._spriteBatch.Begin(samplerState: SamplerState.PointClamp, transformMatrix: Global._camera.GetViewMatrix());
 
             map.AllDrawLogic();
+
+            Global._spriteBatch.End();
+
+            Global._spriteBatch.Begin(samplerState: SamplerState.PointClamp);
+
+            Global._spriteBatch.DrawString(Global.font, "Yarik rot zakroi, yarik rot otkroi, rot artemu tolstomu", new Vector2(10,10), Color.Red);
 
             Global._spriteBatch.End();
         }

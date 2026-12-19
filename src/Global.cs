@@ -14,6 +14,7 @@ namespace Rog
         static public SpriteBatch _spriteBatch;
         static public ContentManager Content;
         static public Dictionary<int, string> DigitToNameTile;
+        static public SpriteFont font;
         public static void InitSpriteBatch(GraphicsDevice graphicks)
         {
             _spriteBatch = new SpriteBatch(graphicks);
@@ -39,6 +40,10 @@ namespace Rog
             DigitToNameTile.Add(0, "grass_tile");
             DigitToNameTile.Add(1, "stone_tile");
             DigitToNameTile.Add(2, "path_tile");
+        }
+        public static void InitFont()
+        {
+            font = Global.Content.Load<SpriteFont>("Fonts/rpgFont");
         }
     }
 }

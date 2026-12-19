@@ -11,7 +11,7 @@ namespace Rog
     {
         public void GenerateAndWriteMap()
         {
-            int[,] map =  new int[,]
+            int[,] map = new int[,]
             {
                 {0,1,1,1,1,0,0,0,0,1,0,0,0,1,0,0,1,0,0,1,1,1},
                 {0,1,0,0,0,0,0,0,1,0,1,0,0,1,0,0,1,0,1,0,0,1},
@@ -39,7 +39,7 @@ namespace Rog
             using (StreamReader reader = new StreamReader("Map.json"))
             {
                 string JsonMap = reader.ReadLine();
-                map = JsonConvert.DeserializeObject<int[,]>(JsonMap);  
+                map = JsonConvert.DeserializeObject<int[,]>(JsonMap);
             }
             return map;
         }
@@ -47,7 +47,7 @@ namespace Rog
         public List<Entity> RegistryEntitiesInGame(params Entity[] entities)
         {
             List<Entity> entitie = new List<Entity>();
-            foreach(Entity entity in entities)
+            foreach (Entity entity in entities)
             {
                 entitie.Add(entity);
             }

@@ -23,7 +23,7 @@ namespace Rog
 
         public virtual void DrawEntity()
         {
-            Global._spriteBatch.Draw(sprite.texture, (Rectangle) sprite.pos, Color.White);
+            Global._spriteBatch.Draw(sprite.texture, (Rectangle)sprite.pos, Color.White);
         }
     }
 }

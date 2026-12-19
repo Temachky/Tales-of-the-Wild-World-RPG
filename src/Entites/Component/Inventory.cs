@@ -6,14 +6,14 @@ namespace Rog
     {
         // инвентарь
         public List<Item> items = new List<Item>();
-        
+
         public Inventory(Item[] items)
         {
             RegistryItems(items);
         }
         public void RegistryItems(Item[] items)
         {
-            for(int i = 0; i < items.Length; i++)
+            for (int i = 0; i < items.Length; i++)
             {
                 this.items.Add(items[i]);
             }

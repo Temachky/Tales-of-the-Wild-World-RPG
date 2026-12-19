@@ -27,6 +27,14 @@
 /processorParam:Version=3.8.5.1
 /build:box.png
 
+#begin Fonts/rpgFont.spritefont
+/importer:FontDescriptionImporter
+/processor:FontDescriptionProcessor
+/processorParam:PremultiplyAlpha=True
+/processorParam:TextureFormat=Compressed
+/processorParam:Version=3.8.5.1
+/build:Fonts/rpgFont.spritefont
+
 #begin grass_tile.png
 /importer:TextureImporter
 /processor:TextureProcessor

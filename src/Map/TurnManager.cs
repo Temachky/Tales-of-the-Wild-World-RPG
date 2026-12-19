@@ -16,33 +16,33 @@ namespace Rog
 
         public void RegisterEntities(params Entity[] entities)
         {
-            foreach(Entity entity in entities)
+            foreach (Entity entity in entities)
             {
-                if(entity.Team) players.Add(entity as Player);
+                if (entity.Team) players.Add(entity as Player);
                 else enemies.Add(entity as Enemy);
             }
         }
 
         public void TurnManagment(List<Player> players, List<Enemy> enemies, Tile[,] tiles)
         {
-            if(IsPlayersTurn)
+            if (IsPlayersTurn)
             {
-                foreach(Player player in players)
+                foreach (Player player in players)
                 {
-                    if(!player.TurnWasMade) player.UpdateInMyTurn();
-                }  
+                    if (!player.TurnWasMade) player.UpdateInMyTurn();
+                }
             }
-            else if(!IsPlayersTurn)
+            else if (!IsPlayersTurn)
             {
-                foreach(Enemy enemy in enemies)
+                foreach (Enemy enemy in enemies)
                 {
-                    if(!enemy.TurnWasMade) enemy.UpdateInMyTurn();
+                    if (!enemy.TurnWasMade) enemy.UpdateInMyTurn();
                 }
             }
             else
             {
-                foreach(Player player in players) player.AlwaysUpdate(tiles);
-                foreach(Enemy enemy in enemies) enemy.AlwaysUpdate();
+                foreach (Player player in players) player.AlwaysUpdate(tiles);
+                foreach (Enemy enemy in enemies) enemy.AlwaysUpdate();
             }
         }
     }

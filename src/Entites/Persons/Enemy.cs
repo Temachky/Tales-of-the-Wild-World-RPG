@@ -14,21 +14,21 @@ namespace Rog
 
         public void Move(Tile[,] tiles)
         {
-            
+
         }
         public override void DrawEntity()
         {
-            Global._spriteBatch.Draw(sprite.texture, (Rectangle) sprite.pos, Color.Red);
+            Global._spriteBatch.Draw(sprite.texture, (Rectangle)sprite.pos, Color.Red);
         }
 
         public void UpdateInMyTurn()
         {
-            
+
         }
-        
+
         public void AlwaysUpdate()
         {
-            
+
         }
     }
 }

@@ -5,9 +5,11 @@
   <Config />
   <SourceFiles>
     <File>C:/Users/Acer/Desktop/HyperRog/Content/box.png</File>
+    <File>C:/Users/Acer/Desktop/HyperRog/Content/Fonts/rpgFont.spritefont</File>
     <File>C:/Users/Acer/Desktop/HyperRog/Content/grass_tile.png</File>
   </SourceFiles>
   <DestFiles>
+    <File xsi:nil="true" />
     <File xsi:nil="true" />
     <File xsi:nil="true" />
   </DestFiles>

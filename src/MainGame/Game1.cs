@@ -14,7 +14,7 @@ public class Game1 : Game
     private int _virtualWidth = 800;
     OrthographicCamera _camera;
     ScreenManager _screenManager;
-    
+
     public Game1()
     {
         _graphics = new GraphicsDeviceManager(this);
@@ -41,7 +41,8 @@ public class Game1 : Game
         Global.initCamera(_camera);
         Global.InitStartMapDrawCoor(950, 200);
         Global.InitDict();
-        
+        Global.InitFont();
+
     }
 
     protected override void Initialize()
@@ -53,11 +54,11 @@ public class Game1 : Game
 
     protected override void LoadContent()
     {
-        
+
     }
 
     protected override void Update(GameTime gameTime)
-    {  
+    {
         GMouse.UpdateMouseState();
         base.Update(gameTime);
     }
@@ -65,11 +66,11 @@ public class Game1 : Game
     protected override void Draw(GameTime gameTime)
     {
         GraphicsDevice.Clear(Color.AliceBlue);
-       
-    
+
+
         Global._spriteBatch.Begin(transformMatrix: Global._camera.GetViewMatrix());
-        
-        
+
+
         Global._spriteBatch.End();
 
         base.Draw(gameTime);

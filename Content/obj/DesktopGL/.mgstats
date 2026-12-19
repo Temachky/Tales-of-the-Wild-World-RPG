@@ -1,2 +1,2 @@
 Source File,Dest File,Processor Type,Content Type,Source File Size,Dest File Size,Build Seconds
-"C:/Users/Acer/Desktop/HyperRog/Content/grass_tile.png","C:/Users/Acer/Desktop/HyperRog/Content/bin/DesktopGL/grass_tile.xnb","TextureProcessor","Texture2DContent",705,8533,0,582172
+"C:/Users/Acer/Desktop/HyperRog/Content/Fonts/rpgFont.spritefont","C:/Users/Acer/Desktop/HyperRog/Content/bin/DesktopGL/Fonts/rpgFont.xnb","FontDescriptionProcessor","SpriteFontContent",2068,21529,0,4277327

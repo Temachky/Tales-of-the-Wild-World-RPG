@@ -7,7 +7,7 @@ using MonoGame.Extended;
 namespace Rog
 {
     public class Map
-    {        
+    {
         public List<Entity> entities;
         public int[,] map;
         public Tile[,] tiles;
@@ -27,11 +27,11 @@ namespace Rog
         public Tile[,] WriteTilesArray()
         {
             Tile[,] tiles = new Tile[map.GetLength(0), map.GetLength(1)];
-            for(int i = 0; i < map.GetLength(0); i++)
+            for (int i = 0; i < map.GetLength(0); i++)
             {
-                for(int j = 0; j < map.GetLength(1); j++)
+                for (int j = 0; j < map.GetLength(1); j++)
                 {
-                    tiles[i, j] = new Tile(Global.Content.Load<Texture2D>(Global.DigitToNameTile[0]),new Rectangle(0,0,150,75),Global.DigitToNameTile[0], new Rectangle(0, 0, 120, 25), new Vector2(i, j));
+                    tiles[i, j] = new Tile(Global.Content.Load<Texture2D>(Global.DigitToNameTile[0]), new Rectangle(0, 0, 150, 75), Global.DigitToNameTile[0], new Rectangle(0, 0, 120, 25), new Vector2(i, j));
                 }
             }
             return tiles;
@@ -41,27 +41,27 @@ namespace Rog
         {
             this.x = x;
             this.y = y;
-            
-            for(column = map.GetLength(1) - 1; column >= 0; column--)
+
+            for (column = map.GetLength(1) - 1; column >= 0; column--)
             {
-                for(row = 0; row < map.GetLength(0); row++)
+                for (row = 0; row < map.GetLength(0); row++)
                 {
-                    if(map[row, column] == 1)
+                    if (map[row, column] == 1)
                     {
-                    tiles[row, column].pos.X = this.x;
-                    tiles[row, column].pos.Y = this.y;
-                    tiles[row, column].BoundsCoorToTexture();
-                    tiles[row, column].AnimateTileOnCLick(vector);
+                        tiles[row, column].pos.X = this.x;
+                        tiles[row, column].pos.Y = this.y;
+                        tiles[row, column].BoundsCoorToTexture();
+                        tiles[row, column].AnimateTileOnCLick(vector);
                     }
 
                     this.x += 75;
                     this.y += 25;
                 }
-                this.x -= (map.GetLength(0) + 1) * 75; 
-                this.y -= (map.GetLength(0) - 1) * 25 ;
+                this.x -= (map.GetLength(0) + 1) * 75;
+                this.y -= (map.GetLength(0) - 1) * 25;
             }
 
-            foreach(Player player in entities)
+            foreach (Player player in entities)
             {
                 player.AlwaysUpdate(tiles);
             }
@@ -69,15 +69,15 @@ namespace Rog
 
         public void DrawMap()
         {
-            for(column = map.GetLength(1) - 1; column >= 0; column--)
+            for (column = map.GetLength(1) - 1; column >= 0; column--)
             {
-                for(row = 0; row < map.GetLength(0); row++)
+                for (row = 0; row < map.GetLength(0); row++)
                 {
-                    if(map[row, column] == 1)
+                    if (map[row, column] == 1)
                     {
-                    Rectangle rec = (Rectangle) tiles[row, column].pos;
-                    rec.Y -= (int) MathF.Round(tiles[row, column].AnimationOffset);
-                    Global._spriteBatch.Draw(tiles[row,column].texture, rec, Color.White);
+                        Rectangle rec = (Rectangle)tiles[row, column].pos;
+                        rec.Y -= (int)MathF.Round(tiles[row, column].AnimationOffset);
+                        Global._spriteBatch.Draw(tiles[row, column].texture, rec, Color.White);
                     }
                 }
             }
@@ -86,10 +86,10 @@ namespace Rog
         public void AllDrawLogic()
         {
             DrawMap();
-            foreach(Entity entity in entities)
+            foreach (Entity entity in entities)
             {
                 entity.DrawEntity();
             }
         }
     }
-}           
+}
