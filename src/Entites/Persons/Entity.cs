@@ -33,5 +33,6 @@ namespace Rog
                 (item as Weapon)?.DrawWeapon();
             }
         }
+        
     }
 }

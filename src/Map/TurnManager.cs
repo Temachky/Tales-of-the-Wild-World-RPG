@@ -42,7 +42,7 @@ namespace Rog
             else
             {
                 foreach (Player player in players) player.AlwaysUpdate(tiles);
-                foreach (Enemy enemy in enemies) enemy.AlwaysUpdate();
+                foreach (Enemy enemy in enemies) enemy.AlwaysUpdate(tiles);
             }
         }
     }

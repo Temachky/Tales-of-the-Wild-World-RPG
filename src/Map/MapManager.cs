@@ -59,7 +59,7 @@ namespace Rog
             return new Player(new EntitySprite(Global.Content.Load<Texture2D>("box"), new RectangleF(0, 0, 100, 100), new Vector2(0, 0)), new Health(10), new Bounds(100, 100), new Inventory(new Item[5]), name);
         }
 
-        public Enemy InivializeEnemy(string name)
+        public Enemy InitializeEnemy(string name)
         {
             return new Enemy(new EntitySprite(Global.Content.Load<Texture2D>("box"), new RectangleF(50, 50, 100, 100), new Vector2(0, 0)), new Health(10), new Bounds(100, 100), new Inventory(new Item[5]), name);
         }

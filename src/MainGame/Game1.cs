@@ -59,7 +59,7 @@ public class Game1 : Game
 
     protected override void Update(GameTime gameTime)
     {
-        GMouse.UpdateMouseState();
+        EquipmentState.UpdateState();
         base.Update(gameTime);
     }
 

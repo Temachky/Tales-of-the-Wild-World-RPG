@@ -24,11 +24,11 @@ namespace Rog
         {
             Vector2 currentPos = new Vector2(sprite.pos.X, sprite.pos.Y);
 
-            if (GMouse.IsLeftClick())
+            if (EquipmentState.IsLeftClick())
             {
                 foreach (Tile tile in tiles)
                 {
-                    if (tile.bounds.Contains(Global._camera.ScreenToWorld(GMouse.state.Position.ToVector2())))
+                    if (tile.bounds.Contains(Global._camera.ScreenToWorld(EquipmentState.Mstate.Position.ToVector2())))
                     {
                         targetPos = new Vector2(tile.pos.X + 25, tile.pos.Y - 75);
                         IsMoving = true;

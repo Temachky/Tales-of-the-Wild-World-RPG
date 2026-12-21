@@ -11,6 +11,7 @@ namespace Rog
         public float AnimationOffset;
         public float target;
         public Vector2 MapPos;
+        public bool IsVisible;
         public Tile(Texture2D tex, RectangleF pos, string tileType, RectangleF bounds, Vector2 MapPos) : base(tex, pos)
         {
             this.MapPos = MapPos;

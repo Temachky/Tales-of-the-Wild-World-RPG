@@ -12,6 +12,7 @@ namespace Rog
         public int[,] map;
         public Tile[,] tiles;
         public Player player;
+        Enemy enemy;
 
         int row, column, x, y;
 
@@ -22,8 +23,10 @@ namespace Rog
             manager.GenerateAndWriteMap();
             map = manager.ReadMap();
             tiles = WriteTilesArray();
-            entities = manager.RegistryEntitiesInGame(manager.InitializePlayer("Grisha"));
+            entities = manager.RegistryEntitiesInGame(manager.InitializePlayer("Grisha"), manager.InitializeEnemy("Cool"));
             player = entities[0] as Player;
+            enemy = entities[1] as Enemy;
+
         }
 
         public Tile[,] WriteTilesArray()
@@ -49,12 +52,12 @@ namespace Rog
                 for (row = 0; row < map.GetLength(0); row++)
                 {
                     if (map[row, column] == 1)
-                    {
-                        tiles[row, column].pos.X = this.x;
-                        tiles[row, column].pos.Y = this.y;
-                        tiles[row, column].BoundsCoorToTexture();
-                        tiles[row, column].AnimateTileOnCLick(vector);
-                    }
+                        tiles[row, column].IsVisible = true;
+
+                    tiles[row, column].pos.X = this.x;
+                    tiles[row, column].pos.Y = this.y;
+                    tiles[row, column].BoundsCoorToTexture();
+                    tiles[row, column].AnimateTileOnCLick(vector);
 
                     this.x += 75;
                     this.y += 25;
@@ -62,11 +65,9 @@ namespace Rog
                 this.x -= (map.GetLength(0) + 1) * 75;
                 this.y -= (map.GetLength(0) - 1) * 25;
             }
+            player.AlwaysUpdate(tiles);
+            enemy.AlwaysUpdate(tiles);
 
-            foreach (Player player in entities)
-            {
-                player.AlwaysUpdate(tiles);
-            }
         }
 
         public void DrawMap()
