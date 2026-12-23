@@ -8,11 +8,9 @@ namespace Rog
 {
     public class Map
     {
-        public List<Entity> entities;
         public int[,] map;
         public Tile[,] tiles;
-        public Player player;
-        Enemy enemy;
+        public TurnManager turnManager;
 
         int row, column, x, y;
 
@@ -23,10 +21,7 @@ namespace Rog
             manager.GenerateAndWriteMap();
             map = manager.ReadMap();
             tiles = WriteTilesArray();
-            entities = manager.RegistryEntitiesInGame(manager.InitializePlayer("Grisha"), manager.InitializeEnemy("Cool"));
-            player = entities[0] as Player;
-            enemy = entities[1] as Enemy;
-
+            turnManager = new TurnManager(manager.InitializeEnemy("Grisha"), manager.InitializePlayer("Windy31"));
         }
 
         public Tile[,] WriteTilesArray()
@@ -65,9 +60,12 @@ namespace Rog
                 this.x -= (map.GetLength(0) + 1) * 75;
                 this.y -= (map.GetLength(0) - 1) * 25;
             }
-            player.AlwaysUpdate(tiles);
-            enemy.AlwaysUpdate(tiles);
 
+            foreach (Player player in turnManager.players)
+                player.AlwaysUpdate(tiles);
+
+            foreach (Enemy enemy in turnManager.enemies)
+                enemy.AlwaysUpdate(tiles);
         }
 
         public void DrawMap()
@@ -89,10 +87,16 @@ namespace Rog
         public void AllDrawLogic()
         {
             DrawMap();
-            foreach (Entity entity in entities)
+            foreach (Player player in turnManager.players)
             {
-                entity.DrawEntity();
-                entity.DrawInventory();
+                player.DrawEntity();
+                player.DrawInventory();
+            }
+
+            foreach (Enemy enemy in turnManager.enemies)
+            {
+                enemy.DrawEntity();
+                enemy.DrawInventory();
             }
         }
     }

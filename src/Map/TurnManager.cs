@@ -10,6 +10,8 @@ namespace Rog
 
         public TurnManager(params Entity[] entities)
         {
+            players = new List<Player>();
+            enemies = new List<Enemy>();
             RegisterEntities(entities);
             IsPlayersTurn = true;
         }

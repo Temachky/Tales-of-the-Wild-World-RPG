@@ -44,16 +44,6 @@ namespace Rog
             return map;
         }
 
-        public List<Entity> RegistryEntitiesInGame(params Entity[] entities)
-        {
-            List<Entity> entitie = new List<Entity>();
-            foreach (Entity entity in entities)
-            {
-                entitie.Add(entity);
-            }
-            return entitie;
-        }
-
         public Player InitializePlayer(string name)
         {
             return new Player(new EntitySprite(Global.Content.Load<Texture2D>("box"), new RectangleF(0, 0, 100, 100), new Vector2(0, 0)), new Health(10), new Bounds(100, 100), new Inventory(new Item[5]), name);
